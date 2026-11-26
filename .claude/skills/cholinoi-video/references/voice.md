@@ -1,0 +1,71 @@
+# Giọng đọc
+
+Quy tắc đầy đủ: `flow-ex/.claude/rules/voice-tuning.md`. Hạn mức Vbee API cả năm đã hết (2026-11-10); web studio còn
+hạn mức riêng nhưng không dùng nữa trừ khi chủ kênh bảo. Giọng mặc định từ 2026-11-15 là Vy v1 trên Higgs TTS 3,
+chạy local trên Mac, thay Vy LoRA VieNeu v8. Nghe mù thì v1 ngang bản Higgs chưa dạy; chủ kênh vẫn chọn v1 làm bản chính.
+
+## Gen bằng Vy v1 (Higgs TTS 3)
+
+```bash
+cd <film>
+zsh ~/Developer/voices/tools/vy_higgs.sh story-vy.txt voice/voice.wav           # cả bài
+zsh ~/Developer/voices/tools/vy_higgs.sh story-vy.txt voice/voice.wav 3,7       # sửa lời câu 3 và 7, giữ các câu khác
+```
+
+- Mô hình `~/Developer/voices/vy_higgs/v1/merged` (Higgs gốc + LoRA dạy trên 64 phút giọng ElevenLabs "Jolie Vy", khoá
+  `chflags uchg`, README trong thư mục). Mỗi câu được đọc kèm đoạn mẫu 20 giây `vy_higgs/ref/ref.wav`, nên âm sắc và cách
+  nhấn nhá đi theo đoạn mẫu đó; đừng đổi `HIGGS_REF` khi chưa cho chủ kênh nghe. `HIGGS_MODEL=base` là Higgs chưa dạy (dự phòng).
+- Phải chạy bằng `zsh` (script dùng `${0:A:h}`). Script gen từng câu, whisper nghe lại, giữ take nghe đúng nhất (tối đa 4),
+  chặn take chạy rác, ghép khoảng nghỉ (chấm/chấm than 0,45 s, hỏi 0,65 s, hết đoạn 0,8 s), căn mốc chữ, ghi
+  `voice/voice.words.json`. Nhấn chỉ bằng độ to: `*chữ*` +3 dB; nắn cao độ đã bị chê "méo".
+- Thẻ Higgs đặt ĐẦU câu trong `story-vy.txt`: `<|sfx:sigh|>Haah...`, `<|sfx:laughter|>Haha,`, `<|style:whispering|>`,
+  `<|emotion:surprise|>`... Thẻ sfx phải dính liền tiếng tượng thanh (không có "Haah" thì không ra tiếng thở). Thẻ làm
+  lệch âm sắc (câu hét đo thấp nhất), nên chỉ dùng ở câu then chốt, vài chỗ mỗi phim. Script tự bỏ thẻ trước khi căn mốc.
+  Câu có thẻ emotion/style ra nhỏ hơn câu bên cạnh 4-7 dB, nghe như giọng "xìu xuống" (video DIO 24/11: hai câu "Ta tự hỏi…"
+  gắn thẻ suy tư, chủ kênh bắt ở 10:37 và 11:34). Thẻ suy tư/buồn bỏ hẳn; chỉ giữ amusement, whispering, sigh. Sau mỗi lần
+  gen, đo `volumedetect` từng `sNNN.wav` có thẻ so với hai câu kề, lệch quá 3 dB thì gen lại câu đó không thẻ (tham số thứ ba).
+- Mỗi câu dưới ~750 ký tự. Higgs chiếm ~10 GB RAM của Mac 16 GB: không chạy cùng lúc với render hay việc MLX khác.
+- Sửa lời sau khi đã gen: dùng tham số thứ ba (chỉ số câu, đếm từ 0 như tên `voice/voice.takes/sNNN.wav`); không gen lại cả
+  bài vì một câu (tốn thời gian và đổi nhịp các câu đã ổn).
+
+## Căn mốc chữ và khoảng nghỉ
+
+```bash
+VOICE_IN=voice/voice.wav VOICE_TEXT=story-voice.md uv run -q --with numpy python tools/timing_vbee.py 0.55 1.04
+uv run -q --with numpy python tools/pauses.py
+python3 ~/Developer/lemo-films/style-refs/check_pauses.py build/words.json build/voice.wav   # cần FLAGS 0
+```
+
+- `timing_vbee.py <max_pause> <tempo>`: rút khoảng lặng dài, whisper mốc từng chữ, ánh xạ sang chữ của story.md. Tempo 1,04
+  đã dùng để Short Johnny vào dưới 90 s; đừng đẩy cao hơn mà không cho chủ kênh nghe.
+- Nhịp Vy nghỉ ngắn hơn ngưỡng QC, nên lần đầu thường ra hàng chục cờ: `pauses.py` sửa, rồi chạy lại check_pauses.
+- Mỗi chỗ cắt/chèn phải whisper HAI phía (cửa sổ ≥ 2,5 s). Chỗ năng lượng thấp nhất không phải ranh giới chữ: từng chèn
+  khoảng lặng vào giữa "Ri-kiel". Công cụ: `check_seams.py <film>`, `split_check.py`, `flow_check.py`, `syllable_scan.py`,
+  `fix_flow.py` (đều ở style-refs, đọc docstring đầu file).
+- Tốc độ phải ngang các phim Vbee cũ: khoảng 4 chữ/giây (`len(words)/dur` trong `build/words.json`; Johnny 4,0, Stand 3,9).
+  Higgs đọc chậm hơn (3,4 chữ/giây bị chê "chậm và diễn đạt quá", 2026-11-15): tăng tempo, rút khoảng nghỉ, `HIGGS_TEMP=0.6` cho đỡ kịch.
+- Câu hỏi payoff phải có ≥ 0,6 s nghỉ sau dấu "?" (để đoạn riêng trong bản cho giọng).
+
+## Phiên âm
+
+- **Higgs (giọng chính): KHÔNG phiên âm.** `story-vy.txt` giữ tên tiếng Anh nguyên gốc; Higgs tự đọc. Bản phiên âm
+  "sờ tiu bo răn" làm Higgs dừng một nhịp giữa "bo" và "răn" (chủ kênh, 2026-11-15). Các mục dưới chỉ áp cho Vbee/VieNeu.
+- Bảng duy nhất: `style-refs/phien-am.md`. Chỉ tên trạng thái "duyệt" mới được đọc trong phim; tên mới ghi "đề xuất" và làm
+  mẫu A/B cho chủ kênh nghe. Ví dụ đã duyệt: Johnny "chôn ni", Gyro "gai rô", Tusk "tút".
+- Quy tắc: chữ thường, âm tiết cách nhau dấu cách, theo âm tiếng Anh thật (tra IPA), /w/ giữ "w" (Speedwagon là ngoại lệ).
+- Whisper không phân xử được tên phiên âm: ghi mốc giây và nhờ chủ kênh nghe.
+
+## Khi nghe thử
+
+Chủ kênh nghe trên điện thoại: gửi file nhỏ (720p < 30 MB) thay vì mở trên Mac, trừ khi họ nói đang ngồi ở máy.
+
+## Khựng giữa câu (Short bức tượng không tên, 2026-11-23)
+
+- Chủ kênh nghe ra chỗ khựng ở 0,16 s sau "Johnny" và 0,35 s sau "khủng long," khi vế sau thiếu chủ ngữ ("bị một ông bác sĩ…"). Nguyên nhân thứ nhất: mốc whisper của chữ liền trước bị kéo dài chồng lên chữ kế (`mười,` 3,57-4,22, `Johnny` 3,96-3,98), nên `pauses.py` tưởng đó là chỗ ngắt và chèn thêm 0,09 s. Sửa mốc trong `build/words.json` (chữ trước kết thúc ở khoảng lặng thật, chữ sau bắt đầu sau nó) rồi chạy lại `timing_vbee.py` → `pauses.py`.
+- Nguyên nhân thứ hai: khe nghỉ dấu phẩy 0,3-0,35 s của Higgs quá dài giữa hai vế của một câu. Cắt khe đó xuống ~0,15 s ngay trong `voice-eleven.mp3` (ffmpeg `atrim` + `concat`, cắt giữa khoảng lặng đo bằng `silencedetect`), rồi chạy lại cả chuỗi (timing, pauses, sửa mốc cờ, meme_holes, audio); đo lại khe bằng `silencedetect` trên `voice.wav` cuối.
+- Sau mỗi lần nghe lại, hỏi chủ kênh đúng chỗ nào khựng: họ nghe ra khe 0,06 s thừa so với nhịp thường.
+- Short bốn đứa nhóc (2026-11-26, chủ kênh: "đoạn hất gyro bị khựng"): take có khe 0,42 s giữa "hất" và "Gyro" (whisper in "hất, Gyro"), còn `check_pauses.py` báo FLAGS 0 vì nó chỉ bắt khe không dấu câu dài hơn 0,8 s. Sau khi căn mốc, quét `silencedetect` (-35 dB, 0,2 s) và liệt kê mọi khe nằm giữa hai chữ không dấu câu, nhất là khe 0,28 s trở lên và khe trước lời trích ("hỏi | con lấy ra…" 0,45 s). Cắt khe ngay trong take `sNNN.wav` (giữ 0,1 s mỗi bên, fade 8 ms, `soundfile`), rồi chạy lại cả chuỗi.
+- `VOICE_TEXT` của `timing_vbee.py` phải là bản KHÔNG thẻ (`build/story-vy-plain.txt`): thẻ `<|prosody:speed_fast|>` dính vào chữ đầu câu làm chữ đó không khớp, mốc đầu mỗi câu lệch.
+- whisper hụt các câu ngắn ("Mình chọn Diego", "Chô li nói", "Ba la một trận"): mốc nội suy lệch tới 0,5 s và mốc cắt hình theo `AT()` lệch theo. `tools/fixwords.py` kéo mọi chữ có dấu câu vào khoảng lặng ≥ 0,2 s đo thật; câu cuối kiểm tay bằng `silencedetect` rồi sửa `build/words.json`.
+- Thêm một câu vào giữa bài sau khi đã gen: đổi tên take của các câu phía sau (`mv s021.wav s022.wav`, cả `.txt`) rồi gen đúng chỉ số mới bằng tham số thứ ba; gen lại cả bài sẽ đổi nhịp mọi câu. `tools/rebuild_voice.sh` chạy trọn mkx 4,1 → timing → pauses → fixwords → check_pauses.
+- `vy_higgs.sh` chạy qua Bash `run_in_background` thì để lệnh chạy thẳng, KHÔNG đặt `&` bên trong: vỏ ngoài thoát ngay và thông báo "completed" báo xong khi Higgs còn đang gen (2026-11-26, kiểm bằng `ps` và `EXIT` cuối log).
