@@ -20,12 +20,15 @@ Mọi thông số dưới đây người dùng đã chọn bằng tai qua mẫu 
   "méo". Lấy từ một lần gọi dài hơn (raw.wav), tích tắc thấp hơn giọng ≥15 dB và không đè lên chữ, soát true-peak.
 - Vbee trả 400 "hate speech" cho chữ tục ("đéo"): lời đọc dùng chữ thay ("quái"), bản trộn đè tiếng bíp 1 kHz, chữ
   trên hình ghi "đ**". Tên nước ngoài khó đọc: đưa mẫu A/B vài cách phiên âm ("Stand" chọn "Xờ ten", "Xtan" đọc thành "tan").
+- **Higgs (Vy v1) không cần phiên âm** (chủ kênh, 2026-11-15): viết tên tiếng Anh nguyên gốc trong `story-vy.txt`; bản phiên âm
+  "sờ tiu bo răn" làm Higgs ngắt giữa "bo" và "răn". Quy tắc phiên âm dưới đây chỉ cho Vbee/VieNeu.
 - Phiên âm tiếng Anh cho Vbee (người dùng chọn mẫu A/B 2026-10-29, `~/Developer/lemo-films/voice-test/phien-am-ab-2026-10-29.mp3`):
   đọc theo âm tiếng Anh thật, viết chữ THƯỜNG, mỗi âm tiết cách nhau một dấu cách, không gạch nối, không viết hoa
   ("sờ tiu bo răn" cho Steel Ball Run; "Xờ tiu Bôn Răn" đọc thành tên riêng tách rời, gạch nối thêm khoảng nghỉ ~0,23 s).
   Quy tắc Việt hoá (Ngo et al., chuyển tự Anh-Việt): cụm phụ âm đầu chèn "ờ" sau phụ âm thứ nhất ("st" → "sờ t"); phụ
   âm cuối tiếng Việt không có thì bỏ hoặc tách thành âm tiết "-ơ" ("Manchester" → "man chét sờ tơ"); "l" cuối sau
   nguyên âm dài thành "u" hoặc bỏ ("steel" → "tiu", "ball" → "bo"); âm nhấn mang thanh sắc hoặc ngang, âm lướt cuối là "ơ".
+  Âm /w/ giữ chữ "w" (Speedwagon là ngoại lệ: "sờ pít goa gần", Vbee đọc "wa" sai; tên có "wa" thì thử A/B trước; "we đờ", "wi li ầm"), không đổi thành "oa", "oe", "uy" (người dùng, 2026-11-07).
   Tra IPA từ điển Anh trước khi viết, không đọc theo mặt chữ. Bảng tên đã duyệt: `~/Developer/lemo-films/style-refs/phien-am.md`.
 - whisper không phân xử được tên phiên âm tự đặt hay cặp gần âm ("Xen men"/"Xao men" đều ra "Samen", "đàn ong" ra
   "đàn ông"): ghi lại mốc giây và nhờ người dùng nghe, không kết luận bằng whisper hay formant.
@@ -53,3 +56,33 @@ Chỉ chỉnh nhịp nghỉ thì giọng "ngang ngang". Nguyên tắc rút từ 
 - Từ nhấn chọn tự động: lời đáp ngắn trong ngoặc kép hoặc từ có "!" nâng (x1,4); câu chốt dưới 7 từ hạ từ cuối; từ sau "rất, chính, chỉ, vẫn, đúng" nâng nhẹ (quy tắc này chọn nhầm 2/7 ở mẫu thử).
 - Thư viện Python chỉ chạy qua `uv run --with`; Praat PSOLA thay WORLD vì giữ âm sắc và kéo dài được từng từ. Kết quả truyện ma: 975s audio, 59 chỗ ngắt dài, 546 mối nối dọn, 81 từ nhấn, dài thêm 5s.
 - Tìm hiểu thêm thì tra kỹ thuật kể chuyện của con người, rộng hơn một ngôn ngữ hay hãng, và repo GitHub nhiều sao (`gh search repos <từ khoá ngắn> --sort stars`).
+
+## Giọng chính: Vy v1 trên Higgs TTS 3 (người dùng chốt 2026-11-15)
+
+- **Cách đọc mặc định từ 2026-11-17 là "giọng eleven"** (chủ kênh: "cho thành voice chính kể từ nay"): mỗi câu trong
+  `story-vy.txt` mở bằng `<|prosody:speed_fast|>`, không thẻ cảm xúc, gen bằng `vy_higgs.sh`, rồi ghép lại bằng
+  `domino-reset-meme/tools/mkx.py <takes> story-vy.txt out 4.1` (khoảng nghỉ 0,3/0,45/0,6 s, tempo về 4,1 chữ/giây, tối đa 1,3).
+  Mức 3,6 bị chủ kênh chê "nhịp độ hơi chậm" (Short bức tượng không tên, 2026-11-23); bản 4,1 ra thực tế 4,3 chữ/giây và được duyệt.
+
+- Gen bằng `zsh ~/Developer/voices/tools/vy_higgs.sh story-vy.txt voice/voice.wav [i,j]` (tham số thứ ba chỉ gen lại
+  các câu đó). Mô hình `~/Developer/voices/vy_higgs/v1/merged`, khoá `chflags uchg`: Higgs gốc cộng QLoRA dạy trên 64
+  phút giọng ElevenLabs "Jolie Vy", trên laptop RTX 3050 Ti 4 GB. Mỗi câu kèm đoạn mẫu ElevenLabs 20 giây
+  (`vy_higgs/ref/ref.wav`). Lấy mẫu temperature 0,8, top_p 0,8, top_k 30 (mặc định của sglang; mặc định 1,0 của
+  mlx-audio đọc kém hơn).
+- Nghe mù: v1 ngang bản Higgs chưa dạy với cùng đoạn mẫu. Bench cũng ngang (CER 0,047 so với 0,041). Người dùng vẫn giữ
+  v1. Không dạy thêm bằng dữ liệu tổng hợp; chỉ dạy lại khi có bản thu thật có cảm xúc.
+- Tốc độ ngang Vbee, khoảng 4 chữ/giây; 3,4 chữ/giây bị chê "chậm và diễn đạt quá" (2026-11-15): tempo cao hơn khi căn
+  mốc, khoảng nghỉ ngắn, `HIGGS_TEMP=0.6`.
+- Thẻ đặt đầu câu (`<|sfx:sigh|>Haah...`, `<|style:whispering|>`, `<|emotion:*|>`); thẻ sfx phải dính tiếng tượng
+  thanh. Thẻ làm lệch âm sắc, chỉ dùng ở câu then chốt. Higgs chiếm khoảng 10 GB RAM của Mac 16 GB: chạy một việc MLX
+  một lúc. Lúc trưa 15/11, chạy Higgs cùng whisper làm Mac tắt máy.
+- Hook giọng (`lemo-films/style-refs/stage_hooks.py voice`) chặn `vy_higgs.sh … voice/` y như Vbee khi GATE.md chưa
+  13/13 hoặc cũ hơn kịch bản.
+
+## Giọng Vy VieNeu LoRA (dự phòng, người dùng chốt 2026-11-10, thay bằng Higgs v1 ngày 2026-11-15)
+
+- Hạn mức Vbee API cả năm đã hết (2026-11-10). Giọng Vy là giọng của chính người dùng, nên được clone. Mô hình hiện dùng là `~/Developer/voices/vy/v8/merged` (dạy lại 2026-11-13 sau khi v6b bị xoá), `VY_SOUTH=1`, temperature 0,45. Mọi giọng (model, dữ liệu dạy, mp3 Vbee gốc) nằm ở `~/Developer/voices`, khoá `chflags uchg` và có bản sao ở laptop `D:\VoiceBackup`; không đặt giọng trong lemo-films (người dùng, 2026-11-13: "lưu các giọng ở vị trí riêng biệt, tránh xoá nhầm"). Cách mở khoá ở `~/Developer/voices/README.md`.
+- Gen bằng `VY_SOUTH=1 VY_TEMP=0.45 ~/Developer/voices/tools/vy_voice.sh story.txt out.wav`. Script gen từng câu, cho whisper nghe lại, câu nào sai chữ thì gen lại (tối đa 4 lần). Khoảng nghỉ theo nhịp Jian: 0,25 s sau dấu chấm, 0,3 s sau "?" và "!", 0,6 s giữa hai đoạn. Đo trên Short của Jian: Jian nghỉ 0,25 s ở dấu chấm, Vy trên Vbee nghỉ 0,45 s, nên Vy nghe "khựng".
+- Chỉ nhấn bằng độ to: +3 dB ở chữ đầu câu và ở chữ đánh dấu `*chữ*` trong kịch bản. Hai cách đã thử và bị bỏ: nắn cao độ (Praat) và kéo dài chữ, cả hai nghe "méo". Ở giọng Bắc, mỗi thanh đổi hình dạng cao độ theo một kiểu riêng khi được nhấn (Tjuka et al. 2024), nên nâng đều cao độ là bẻ sai thanh.
+- Học nhấn nhá của người giọng Bắc (Jian) bằng cách đổi giọng thì không được. Seed-VC v1 giữ nguyên giọng Bắc. Seed-VC v2 có đổi giọng vùng miền nhưng làm nát tiếng Việt. Muốn học nhấn thật thì cần bản thu giọng Nam có nhấn.
+- Trên chip Mac: lúc dạy phải bỏ `non_blocking` (để nguyên thì loss ra NaN). Lúc gen phải đặt `batch_size=1` (gen gộp nhiều đoạn thì lỗi xác suất NaN).

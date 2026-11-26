@@ -50,9 +50,20 @@ Mỗi lần có kịch bản, storyboard hay video (kể cả do agent làm và 
 
 ## Kiểm chứng độc lập trước khi gọi Vbee (người dùng hỏi "script đã được fact check đàng hoàng chưa", 2026-11-02)
 
-- `FACTS.md` do chính người viết lập không đủ: trước khi gen giọng, cho agent Opus (mỗi agent một nhóm mục) tách MỌI
-  khẳng định, tự mở JoJo Wiki/nguồn Nhật/TV Tropes và footage, cố bác bỏ, trả ĐÚNG/SAI/CHƯA CHẮC kèm trích dẫn.
+- (2026-11-07) Không dùng agent kiểm chứng nữa: Rem tự tách mọi khẳng định, tự mở JoJo Wiki/nguồn Nhật/footage, ghi
+  FACTS.md; câu nghi sai trong bản đã duyệt thì hỏi người dùng, không tự viết lại.
 - Lần đầu chạy (Nhớ sai #2) bắt được 5 câu sai trong kịch bản đã duyệt, gồm một lỗi cốt lõi ("Memetaa" là tiếng cú
   đấm, không phải tiếng ếch). Câu sai phát hiện sau khi đã gen giọng thì phải đọc lại, dựng lại: rẻ nhất là kiểm trước.
 - Agent có thể bỏ sót bản lưu nguồn trong thư mục phim (TV Tropes Common Knowledge): đưa đường dẫn bản lưu vào prompt,
   và tự xem lại mọi kết luận SAI/CHƯA CHẮC trước khi sửa.
+
+## Soát một lần nghe bằng máy trước Vbee (chủ kênh, 2026-11-09)
+
+Video dài Diego bị ẩn vài phút sau khi đăng, chủ kênh nhận xét "nghe chẳng hiểu mẹ gì" và "đáng nhẽ bạn phải review tường tận chứ đợi gen xong rồi tôi nghe". Kịch bản đó nêu 40 cái tên, có 52 cờ. Từ nay chạy `python3 ~/Developer/lemo-films/style-refs/listen_check.py <film> [--short]` để ghi `LISTEN.md`. Hook voice chặn mọi lần gọi Vbee cho tới khi `LISTEN.md` báo `FLAGS 0`. Các mục máy soát:
+- Số tên riêng: tối đa 10 với video dài, 6 với Short. Tên chỉ nghe một hai lần thì gọi theo vai.
+- Mọi phiên âm phải có trong `phien-am.md` và đã được chủ kênh duyệt bằng tai.
+- Bản đọc cho Vbee không còn chữ Latin thô (Higgs thì ngược lại: giữ tên gốc, không phiên âm).
+- Không có câu cụt ngay sau dấu chấm.
+- Không có dấu hai chấm nằm ngoài ngoặc kép.
+
+Cờ ngắt nghỉ của `qc_video.py` không còn được miễn.

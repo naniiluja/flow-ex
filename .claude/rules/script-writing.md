@@ -6,9 +6,9 @@ và `.claude/skills/write-video-script/references/schema.md`. Cách chấm bản
 ## Thứ tự bắt buộc
 
 - Viết CẢ câu chuyện thành văn xuôi liền mạch TRƯỚC, không nhìn số cảnh; cắt cảnh sau, ở dấu chấm, chỉ để gắn ảnh hoặc clip. Viết thẳng "mỗi cảnh một câu" đã bị chê "mỗi cảnh là 1 script không liền mạch" bốn lần.
-- Rem tự viết kịch bản, không giao agent viết; review luôn giao agent (Opus), không tự chấm (người dùng, 2026-11-03).
-  Prompt review dán NGUYÊN VĂN mọi luật viết và bản mẫu Caesar (in bằng `~/Developer/lemo-films/style-refs/script-rules-bundle.sh`),
-  không chỉ đưa đường dẫn; reviewer bắt quá vài câu thì Rem viết lại cả bài, không vá ("lủng củng", 2026-10-29).
+- Rem tự viết kịch bản và tự soát theo quy tắc của người dùng. KHÔNG giao agent review, soát ngữ pháp hay kiểm chứng
+  (người dùng, 2026-11-07: "agent bị sai… không được cho agent review nữa", sau khi reviewer khiến Rem viết lại bản
+  đã duyệt). Bản người dùng đã duyệt thì giữ nguyên văn; nghi sai dữ kiện thì đưa người dùng quyết từng câu.
 - Độ dài giây không quan trọng với người dùng: không cắt truyện hay ép cảnh 3-6s chỉ để về 60s.
 - Mỗi cảnh móc vào cảnh trước bằng từ nối ("và", "nên", "rồi", "nhưng chưa đủ", "còn", "ít lâu sau", "lại có", "vậy"). Đọc liền các cảnh thành một đoạn; nghe như danh sách câu độc lập thì viết lại.
 
@@ -44,7 +44,7 @@ truyền (khảo sát VOV); Chu Đình Kiên, Nguyễn Thị Ngọc Hân (2023),
 ## Chính tả và cấu trúc câu (người dùng yêu cầu, 2026-10-25)
 
 - Theo `.claude/skills/write-video-script/references/vi-writing-guide.md`: dấu thanh kiểu mới (hoà, khoá, tuỳ), y trong từ Hán Việt (tỷ, kỹ), mỗi câu tối đa một "thì", không "bởi", không mở câu bằng "Việc/Sự/Trong quá trình", không "một cách + tính từ".
-- Máy soát bằng `python3 .claude/skills/write-video-script/scripts/check_script.py <story.md>`, sửa hết rồi cho MỘT agent review và tự sửa một lượt.
+- Máy soát bằng `python3 .claude/skills/write-video-script/scripts/check_script.py <story.md>`, rồi Rem tự đọc soát; không dùng agent review.
 - Số: lời đọc viết bằng chữ; phụ đề và chữ trên hình viết bằng số (dấu chấm nghìn, dấu phẩy thập phân).
 - Video kể chuyện có câu chào ngay SAU câu móc (giây đầu vẫn là móc) và đoạn kết cảm ơn, hẹn gặp lại.
 - Chuyện dựng lại kể ngôi thứ nhất thì nói rõ là dựng lại ở đoạn kết; mỗi con số có nguồn trong `FACTS.md` của phim.

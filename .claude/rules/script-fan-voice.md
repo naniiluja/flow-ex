@@ -17,7 +17,7 @@ và danh sách khuôn câu AI.
   dùng: Hán Việt bị cấm chỉ là Hán Việt văn phòng hoa mỹ.
 - Tên Stand, kỹ năng, vật phẩm, địa danh của truyện giữ nguyên tên gốc, KHÔNG dịch sang tiếng Việt (người dùng,
   2026-10-28): Spin, Golden Spin, Steel Ball, Devil's Palm, Saint's Corpse, Tusk, D4C, In a Silent Way. Áp cho phụ đề,
-  chữ trên hình và lời đọc; bản `story-voice.md` chỉ PHIÊN ÂM tên gốc để Vbee đọc ("Xờ pin"), không thay bằng nghĩa
+  chữ trên hình và lời đọc; bản `story-voice.md` chỉ PHIÊN ÂM tên gốc để Vbee đọc (Higgs đọc tên gốc, không phiên âm) ("Xờ pin"), không thay bằng nghĩa
   ("Lòng Bàn Tay Quỷ", "Xác Thánh", "kỹ thuật xoay" là sai). Câu giải thích nghĩa đặt riêng, một lần, nếu cần.
 
 ## Lập luận bằng luật của truyện
@@ -52,6 +52,8 @@ và danh sách khuôn câu AI.
   then chốt → câu đối chiếu hoặc coda.
 - Câu nói liền hơi, nối bằng "rồi", "còn", "nhưng", "thế nhưng", "và", "để rồi"; câu đấm ngắn đặt ngay sau chuỗi dài.
   Mỗi khoảng 15 giây có một câu đùa hoặc một nhận xét của người kể.
+- Câu đùa lồng thẳng vào câu đang kể thành một câu trọn vẹn ("…có cả cây thánh giá chì khắc sẵn tên nhà vua cho khỏi ai
+  nhầm"); KHÔNG kể xong rồi thêm một câu đùa ở cuối đoạn để "bổ trợ" (người dùng chê "nghe nó ngu ngu", 2026-11-07).
 
 ## Review theo bản mẫu (thêm vào 6 mục của `script-review.md`)
 

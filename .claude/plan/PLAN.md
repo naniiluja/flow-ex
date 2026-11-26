@@ -9,8 +9,20 @@
 
 ## Milestones
 
-Không có iteration nào đang chạy (iteration 2 đã lưu trữ ngày 2026-10-30). Việc làm video hằng ngày đi qua skill, không qua backlog này.
+Iteration 3 (mở 2026-11-15): giọng Vy chạy trên Higgs TTS 3, chi tiết ở `/Users/naniiluja/.claude/plans/lucky-booping-tome.md`. Việc làm video hằng ngày vẫn đi qua skill.
 
 > **Chỉ giữ iteration ĐANG chạy ở file này.** Khi mọi task của một iteration đều `done`, `/ccf:updatespec` chuyển nguyên phần đó sang `.claude/plan/ARCHIVE.md` và `git mv` các `task-NNN-*.md` vào `.claude/plan/archive/`. Một dòng đã đóng còn nằm ở đây vẫn bị hook session-start/Stop tính là việc đang mở, trong khi XÓA lịch sử sẽ mất bản ghi thật về những gì đã hoàn thành và vì sao. Vậy nên lưu trữ, không xóa.
 
 <!-- Giữ phần hướng dẫn trạng thái TRÊN dòng này, không dưới "## Origin": việc lưu trữ nhóm nội dung từ một heading "## Origin" tới heading kế tiếp, chỉ phần văn bản TRƯỚC heading đầu tiên không bị cắt vào ARCHIVE.md. -->
+
+## Origin: Iteration 3 — giọng Vy trên Higgs TTS 3 (fine-tune LoRA)
+
+## Task backlog
+
+| Task | Tên | Trạng thái | Predecessor |
+|---|---|---|---|
+| 026 | Đường Higgs zero-shot đầu cuối, kèm bộ đo | in-review | — |
+| 027 | Bộ dữ liệu dạy Higgs cho giọng Vy | todo | 026 |
+| 028 | Dạy LoRA Higgs trên RunPod | todo | 027 |
+| 029 | Gộp LoRA, chạy trên Mac, chọn checkpoint | todo | 028 |
+| 030 | Đưa giọng Higgs vào quy trình làm phim, cập nhật tài liệu | todo | 029 |

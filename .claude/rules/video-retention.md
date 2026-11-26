@@ -29,7 +29,7 @@ vẫn theo `script-writing.md`, `script-fan-voice.md`. Mốc giây ghi cho video
 - Lộ phần thưởng lớn nhất (đáp án của khoảng trống tò mò) ở cuối, rồi kết ngay ở đỉnh: kịch tính, ấm, hoặc cú đùa đen.
 - Câu cảm ơn/hẹn gặp lại ≤ 2 giây, đặt sau cú chốt, không kéo dài phần kết sau payoff.
 - Số thật (cùng đợt đo): 8-10 giây cuối (cảm ơn + câu hỏi bình luận) mất 20-30 điểm giữ chân (Pocoloco 49% → 21%,
-  Diego 38% → 10%). Câu hỏi bình luận để ở mô tả, không đọc trong video; kết ngay sau cú chốt.
+  Diego 38% → 10%). Câu hỏi bình luận để ở mô tả; kết ngay sau cú chốt. Chủ kênh (2026-11-26, "câu hỏi ở cuối video, xong mới chào") muốn thêm MỘT câu hỏi người xem ngắn đọc ngay trước câu chào ở các Short xếp hạng hoặc chọn lựa; câu ≤ 8 âm tiết, không kéo dài phần kết.
 
 ## Soát trước khi đăng
 - Xem lại cả bản dựng như người xem lạ: đánh dấu mọi chỗ có thể lướt đi (câu thừa, ảnh đứng lâu, giải thích lặp), cắt
@@ -48,4 +48,4 @@ vẫn theo `script-writing.md`, `script-fan-voice.md`. Mốc giây ghi cho video
 - Trong lúc anime SBR còn chiếu, phần lớn Short là SBR gắn với tập mới nhất hoặc trailer tập kế (Short SBR 10-40 nghìn
   lượt xem, Short phần 1-6 chỉ 2-4 nghìn, đo 11/11/2026); phần 3-5 để cho video dài.
 - Nhịp mỗi tuần: 3-4 Short và 1 video dài 15-25 phút; video dài thuộc chuỗi có tên, tiêu đề kết bằng "| Nhớ sai #N".
-- Mỗi video vào đúng một playlist chủ đề; Short gắn "Video có liên quan" tới video dài cùng chủ đề.
+- Mỗi video vào đúng một playlist chủ đề; Short gắn "Video có liên quan" tới video dài MỚI NHẤT của kênh (chủ kênh 2026-11-22, kéo tương tác cho video dài).
