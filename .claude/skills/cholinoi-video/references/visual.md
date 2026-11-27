@@ -82,3 +82,9 @@ không chữ tràn mép, không dữ liệu bịa. Ghi lỗi + cách sửa, sử
 - Mã nằm ở `assets/template-short/tools/render_ranking.py`: ô `G("intro"|"choice"|"ask")`, `I(..., shake=True)`, `T_RANK`/`T_ASK`/`T_LAND` lấy từ `AT()` nên cắt hình theo giọng. Vòng hồng tối đa một mỗi nhịp.
 - Ảnh anime ngang cắt dọc mất đầu hoặc đuôi: dùng `cx` → `cx1` để lia từ đầu sang đuôi trong cùng một cảnh; cảnh có tấm áo choàng che đầu chỉ nên dài dưới 1 s.
 - Chữ trên lưới thẻ đặt ở khe giữa hai hàng (y 640) thay vì đè mặt; tên nhân vật chỉ hiện ở chữ HẠNG, không đặt nhãn trên thẻ.
+
+## Clip anime cắt từ video đăng lại (video dài, 27/11/2026)
+
+- Cắt clip 3 s bằng `lemo-films/stand-diem-yeu-long/tools/cutclips.py` (SPEC theo khoá, cắt trên 80% chiều cao để bỏ phụ đề Anh cháy sẵn, tuple `(bắt đầu, độ dài)` cho shot ngắn),
+  phóng trang manga cao hẹp bằng `tools/upscale.py` (Real-ESRGAN `realesr-animevideov3 -s 2`, ~3 s/trang) rồi `render.py` loại "band" lia cửa sổ qua trang.
+  Bẫy cắt clip (phụ đề hai dòng, rò shot kề, không có khung ACT4/Love Train): ghi nhớ `feedback_anime_clip_cutting_traps`.

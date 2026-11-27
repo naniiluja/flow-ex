@@ -35,6 +35,11 @@ Hook `qc_gate_hook.py` chặn upload khi không có `QC.pass` khớp đúng mp4 
      "Nhật ký của DIO…" là đạt, thẻ mờ tên cũ là bấm hụt, làm lại). Bỏ chờ 2 s thì thẻ bị bấm trước khi hộp mở (6/20 lượt hụt).
      Short có mô tả dài (2:22) đẩy ô xuống dưới: cuộn xuống rồi mới bấm; vị trí thẻ trong hộp chọn xếp theo video mới nhất nên đổi mỗi
      lần có video mới, chụp hộp chọn một lần trước khi chạy vòng.
+   - Chạy lô (27/11, 49 Short sang "Stand mạnh mà dính điểm yếu ngớ ngẩn"): gom 5-6 video vào MỘT `browser_batch` (navigate, chờ 6 s, bấm ô,
+     chờ 3 s, bấm thẻ đầu tiên (408,275), chờ 1 s, Lưu, chờ 2 s, `screenshot` scale 0.3); toast "Đã lưu thay đổi" ở đáy ảnh và nút
+     Lưu mờ là đạt. Chờ 2 s sau khi bấm ô vẫn hụt 1/3 lượt, 3 s thì không. Short có hàng "Tên tệp" ở cột phải (video đăng bằng file, vd
+     Funny Valentine) đẩy ô xuống dưới màn hình: không có toast, Lưu mờ ngay từ đầu; cuộn xuống 5 nấc, ô nằm ở (1010,405), làm lại.
+     Danh sách Short: `playlistItems.list` của kênh (uploads `UU…`) rồi `videos.list` lấy `duration` ≤ 3 phút; video dài giữ nguyên.
 - "Video có liên quan": video DÀI MỚI NHẤT của kênh, dù khác chủ đề (chủ kênh 2026-11-22: kéo tương tác cho video dài;
      tra `list_videos` + `contentDetails.duration` > 3 phút) (picker rỗng là đang ở kênh cobeanbone hoặc kênh chưa xác minh; ô tìm nuốt
      ký tự đầu).
