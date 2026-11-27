@@ -44,6 +44,13 @@ Short 2:22 rơi còn ~47%. Chỗ mất người nhiều nhất là giây 6-19, n
   lời bình luận đó kèm link (giọng trả lời như chủ kênh: chữ thường, ngắn, "tớ", emoji, nháp đưa duyệt trước).
 - Giọng đọc (Vbee, Vy) hay nuốt dòng một chữ: viết thành câu đủ.
 
+## Short review tập mới (mẫu `gyro-ferdinand-reaction`, 2026-11-27, 58 s, đăng `dHQAqVmpzaw`)
+
+- Chủ kênh đưa link reel người khác bàn về tập mới thì làm "Chô li review tập N" bằng giọng của mình (chấm điểm, nổi da gà, khoái chỗ nào), KHÔNG làm "đi xem người ta xem" (chủ kênh: "đừng có đi xem người ta xem"). Reel chỉ là nguồn dữ kiện và hình.
+- Hình chỉ lấy phần anime ở nửa trên khung reel (bỏ mặt người phản ứng, bỏ tiếng của họ), toàn cảnh anime, không trang manga ("phải cho chuẩn cảnh anime chứ đừng cho truyện"); cảnh nhân vật chỉ lướt qua (Hot Pants) lấy từ cảnh anime của tập và thẻ nhân vật trong reel khác. Cameo giới thiệu theo giọng vui, không tiếc nuối.
+- Chủ kênh không muốn ghi nguồn reel trong video và mô tả (2026-11-27); bỏ dòng nguồn khỏi `render.py` và `seo.md`, FACTS.md vẫn ghi reel nào cung cấp dữ kiện nào.
+- Footage bên thứ ba: `licensedContent` của `videos.list` là chỗ xem nhanh có claim chưa; vẫn vào Studio xem lại sau vài giờ.
+
 ## Video dài
 
 - 7-20 phút, thuộc chuỗi có tên (tiêu đề kết "| Nhớ sai #N"), playlist đúng chủ đề, phụ đề vi.

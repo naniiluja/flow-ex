@@ -67,3 +67,10 @@ Hook `qc_gate_hook.py` chặn upload khi không có `QC.pass` khớp đúng mp4 
 - Mở `studio.youtube.com/video/<id>/editor`, chờ 6 s, bấm dòng "Màn hình kết thúc" (khoảng 320,294 ở cửa sổ 1402x840), bấm "Áp dụng mẫu" ở menu hiện ra (khoảng 810,300), bấm mẫu "Lấy màn hình kết thúc của video gần đây nhất" (330,215), kiểm khung thời gian khớp thẻ kết 15 s (video 315 s: 5:00:13 đến 5:15:12), bấm Lưu (1322,82). Lưu xong dòng đổi thành "Chỉnh sửa" và đường thời gian hiện hai ô Đăng ký và Video.
 - Trang chi tiết: "Hiện chế độ cài đặt nâng cao" nằm dưới cùng (`find` rồi `scroll_to`); ô địa điểm tự động và khái niệm tự động bấm bỏ tick, Lưu, tải lại để kiểm; "Xuất bản lên trang Kênh đăng ký" đã tick sẵn và bị khoá.
 - Video trả lời bình luận: sau khi đăng, `commentThreads.list` (`videoId`, `searchTerms`) lấy id bình luận gốc, rồi `comments.insert` với `parentId` và link video mới trong giọng trả lời của chủ kênh.
+
+## Studio cho Short mới đăng (làm một lượt, 27/11/2026, cửa sổ 1402x840)
+
+- `list_videos` có thể chưa hiện bản mới ngay sau `upload_video` (trễ vài phút): xác nhận bằng `videos.list` (`id`), đọc `status.uploadStatus` = processed, `licensedContent` và `hasCustomThumbnail`.
+- Mở `/edit`, chờ 6 s. Ô "Video có liên quan" ở (1000,765): bấm, chờ 3 s, thẻ đầu tiên (393,262) là video mới nhất của kênh (kiểm tên), rồi Lưu (1075,83).
+- Cuộn 10 nấc, bấm "Hiện thêm" (270,774), cuộn thêm 15 nấc: ô "Cho phép chèn địa điểm tự động" (243,397) và "Bật tính năng tự động thêm khái niệm" (243,503), bấm bỏ tick, Lưu.
+- Bìa: chỉ tải khi video đã xử lý xong (hàng hình thu nhỏ đã hiện ảnh, trước đó thì trống); `find` "hidden input type=file" lấy ref rồi `file_upload` `thumbnail-9x16.jpg`, Lưu. Tải lại trang, kiểm bìa, ô liên quan và hai ô tick còn giữ, rồi đóng tab.
