@@ -61,3 +61,9 @@ Hook `qc_gate_hook.py` chặn upload khi không có `QC.pass` khớp đúng mp4 
   cũ trước đó, đổi ô video nếu muốn trỏ chỗ khác); thời điểm gõ dạng m:ss:ff (khung hình). Ô video phóng tối đa ~44,8% bề ngang (860 px ở khung 1920),
   vòng đăng ký cỡ cố định ~296 px: vẽ khung chờ trong `end_card()` không lớn hơn hai cỡ này. Căn ô bằng cách đo
   `ytve-endscreen-editor-preview-overlay-item` qua DOM (tỉ lệ = bề ngang thẻ video xem trước / 1920) rồi kéo thả.
+
+## Màn hình kết thúc video dài (Studio, 27/11/2026)
+
+- Mở `studio.youtube.com/video/<id>/editor`, chờ 6 s, bấm dòng "Màn hình kết thúc" (khoảng 320,294 ở cửa sổ 1402x840), bấm "Áp dụng mẫu" ở menu hiện ra (khoảng 810,300), bấm mẫu "Lấy màn hình kết thúc của video gần đây nhất" (330,215), kiểm khung thời gian khớp thẻ kết 15 s (video 315 s: 5:00:13 đến 5:15:12), bấm Lưu (1322,82). Lưu xong dòng đổi thành "Chỉnh sửa" và đường thời gian hiện hai ô Đăng ký và Video.
+- Trang chi tiết: "Hiện chế độ cài đặt nâng cao" nằm dưới cùng (`find` rồi `scroll_to`); ô địa điểm tự động và khái niệm tự động bấm bỏ tick, Lưu, tải lại để kiểm; "Xuất bản lên trang Kênh đăng ký" đã tick sẵn và bị khoá.
+- Video trả lời bình luận: sau khi đăng, `commentThreads.list` (`videoId`, `searchTerms`) lấy id bình luận gốc, rồi `comments.insert` với `parentId` và link video mới trong giọng trả lời của chủ kênh.

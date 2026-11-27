@@ -55,3 +55,7 @@ có nhân vật hay cảnh do Flow sinh (sprite hd-2d, sitcom 2D, collage...). C
   trợ AI, kịch bản, nhân vật, đạo diễn, diễn hoạt là của người làm.
 - Đăng thưa và chất: khảo sát 2026-10-24 (VN + Mỹ) cho thấy kênh làm kỹ, đăng thưa đạt hàng triệu view/video, kênh
   đăng hàng loạt rơi xuống vài nghìn.
+
+## Video giải thích có nguồn thật: ảnh thật, không gen, không vẽ code (chủ kênh, 2026-11-27)
+
+- Mục "Vật không có sẵn hình: gen Flow" chỉ áp cho phim sprite hoặc hoạt hình không có ảnh nguồn. Video giải thích về thứ có thật (bảng chỉ số, bình luận YouTube, khung anime/manga) phải dùng ảnh thật tìm trên mạng hoặc chụp màn hình thật; không gen bằng Flow, không vẽ biểu đồ, vòng, thẻ bằng code. Code chỉ làm chữ và thao tác dựng. Chi tiết ở `skills/cholinoi-video/references/visual.md`.

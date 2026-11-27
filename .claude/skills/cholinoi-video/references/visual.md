@@ -88,3 +88,11 @@ không chữ tràn mép, không dữ liệu bịa. Ghi lỗi + cách sửa, sử
 - Cắt clip 3 s bằng `lemo-films/stand-diem-yeu-long/tools/cutclips.py` (SPEC theo khoá, cắt trên 80% chiều cao để bỏ phụ đề Anh cháy sẵn, tuple `(bắt đầu, độ dài)` cho shot ngắn),
   phóng trang manga cao hẹp bằng `tools/upscale.py` (Real-ESRGAN `realesr-animevideov3 -s 2`, ~3 s/trang) rồi `render.py` loại "band" lia cửa sổ qua trang.
   Bẫy cắt clip (phụ đề hai dòng, rò shot kề, không có khung ACT4/Love Train): ghi nhớ `feedback_anime_clip_cutting_traps`.
+
+## Video giải thích có bảng/đồ thị thật (Staying Power là gì, 27/11/2026)
+
+- Chủ kênh cấm tự vẽ biểu đồ, radar, vòng, đồng hồ, thẻ bằng code ("đừng vẽ gì bằng code cả"): mọi hình là ảnh thật tìm trên mạng (ảnh eyecatch anime, khung manga, ảnh JoJo Wiki qua MediaWiki API `jojowiki.com/api.php?list=search&srnamespace=6`, bảng Parameter của sách chính thức). Code chỉ được làm chữ (Bangers tiêu đề, Oswald Bold phụ đề, chữ động) và thao tác dựng (cắt, phóng vào một trục của bảng, chớp trắng ≤ 0,3 s khi đổi cảnh, rung).
+- Bảng chỉ số = ảnh eyecatch của anime phóng vào đúng trục đang nói; toạ độ tâm bảng của từng ảnh nằm trong `CHART` của `stand-chi-so-long/tools/render_stat.py` (mẫu dựng, chữ dùng `tools/hud.py`). Chữ cái chỉ số đọc trực tiếp trên ảnh thật và ghi vào FACTS.md.
+- Video trả lời bình luận: thẻ bình luận là ẢNH CHỤP THẬT của bình luận trên trang YouTube (Chrome: cuộn tới bình luận, `computer zoom` vùng bình luận với `save_to_disk`), giao diện tối, ghi nguồn vào `img/web/SOURCES.txt`. Không dựng lại giao diện bằng code. Mốc "x giờ trước" trong ảnh sẽ cũ dần, nói với chủ kênh.
+- Chớp trắng kéo dài nhiều khung gây loá: tối đa một lần chớp ≤ 0,3 s cho mỗi chỗ đổi cảnh.
+- Python dựng khung (numpy + PIL) chạy bằng `uv run -q --with numpy --with pillow python <script>`; python hệ thống không có numpy. ffmpeg cho script cần `export PATH="$HOME/Developer/lemo-films/.ffbin:$PATH"`.
