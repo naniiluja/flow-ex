@@ -96,3 +96,35 @@ không chữ tràn mép, không dữ liệu bịa. Ghi lỗi + cách sửa, sử
 - Video trả lời bình luận: thẻ bình luận là ẢNH CHỤP THẬT của bình luận trên trang YouTube (Chrome: cuộn tới bình luận, `computer zoom` vùng bình luận với `save_to_disk`), giao diện tối, ghi nguồn vào `img/web/SOURCES.txt`. Không dựng lại giao diện bằng code. Mốc "x giờ trước" trong ảnh sẽ cũ dần, nói với chủ kênh.
 - Chớp trắng kéo dài nhiều khung gây loá: tối đa một lần chớp ≤ 0,3 s cho mỗi chỗ đổi cảnh.
 - Python dựng khung (numpy + PIL) chạy bằng `uv run -q --with numpy --with pillow python <script>`; python hệ thống không có numpy. ffmpeg cho script cần `export PATH="$HOME/Developer/lemo-films/.ffbin:$PATH"`.
+
+## Chữ trên hình: bỏ vàng viền đen, theo mẫu đã duyệt (chủ kênh, 28/11/2026)
+
+- Chủ kênh chê chữ vàng viền đen và font Be Vietnam Pro Black ở video 20 Stand ("giống AI quá", "bữa đã feedback rồi"): đúng ra font đã được chọn từ 27/11 là Bangers cho tiêu đề và số hạng, Oswald Bold cho phụ đề. Khi viết `render.py` mới, đọc memory `real-images-only-bangers` và dùng `../style-refs/text-style/recommended-2026-11-28.jpg` làm mẫu, đừng chọn font theo ý mình.
+- Mẫu mặc định cho video dài từ nay: phụ đề Oswald Bold trắng cỡ 42 px (khung 720p) trên thanh đen mờ (alpha ~0,65) rộng hết ngang đáy; nhãn hạng là thẻ tối bo góc viền đỏ, số bằng Bangers trắng, tên Stand bằng Oswald Bold trắng trên thẻ tối kế bên (tính bề ngang thẻ theo `textlength`, đừng để chữ tràn mép). KHÔNG chữ vàng, KHÔNG viền đen dày. Màu nhấn (nếu cần) chỉ MỘT màu đỏ cho MỘT từ.
+- Cơ sở đã đo: tải 60 s đầu video mới của MrBeast ($250,000 Hunger Games) và PewDiePie (I Failed) bằng yt-dlp, xem tờ khung (`style-refs/text-style/ref-*.jpg`). Cả hai KHÔNG có phụ đề chạy trên video chính: MrBeast chỉ có bộ đếm HUD nhỏ (thẻ tối bo góc, viền đỏ, số trắng) và chữ nằm trong cảnh; PewDiePie chỉ chèn thẻ ảnh có chữ sans đậm trắng, không viền. Chữ vàng viền đen dày là kiểu của công cụ phụ đề TikTok/Shorts (các blog gọi là "MrBeast style", tên font Komika Axis chưa được xác nhận), không phải cách các kênh lớn dựng video dài.
+- Tên font không đoán được từ blog: nếu chủ kênh muốn sát hơn nữa thì mở khung thật của kênh đó, đừng tin bài SEO.
+
+## Bìa và nhịp dựng kiểu MrBeast (chủ kênh, 28/11/2026: "từ video sau thì dùng cái của nó")
+
+Kho mẫu nằm ở `~/Developer/lemo-films/style-refs/mrbeast/` (tờ bìa 16 video MrBeast, 8 video PewDiePie, tờ khung dựng, `make_thumb.py`, `sample-thumbnail-2026-11-28.jpg`) và kho SFX CC0 ở `style-refs/sfx/` (35 tiếng, `SOURCES.txt`, `LICENSE-CC0.txt`).
+- **Bìa** (đo trên 16 bìa MrBeast gần nhất): MỘT chủ thể chiếm hơn nửa khung, mặt hoặc nhân vật biểu cảm cực mạnh (hét, hoảng, cười lố), màu bão hoà, tương phản cao, nền có chiều sâu; chữ tối đa 3 từ (thường chỉ "DAY 28", "100 COPS") đặt góc trên phải hoặc dưới trái, phông đậm trắng, không bao giờ cả tiêu đề; một vật cược (xe cảnh sát, rắn, bức tượng vàng) cạnh chủ thể. Bìa Chô li: lấy khung anime thật cận mặt nhân vật đang hoảng hoặc ngố nhất, chữ ≤3 từ bằng `make_thumb.py` (Bangers trắng trên thẻ tối viền đỏ, góc trên phải), không vàng, không viền đen dày, không ảnh tờ thiết kế nhân vật, không chữ quá nửa khung. Bìa cũ `stand-ngu-chu-nhan-long/thumbnail.jpg` (tờ vẽ nhân vật + tiêu đề vàng viền đen) là mẫu SAI.
+- **Nhịp dựng** (đo trên các đoạn tải về): một cú cắt cứng mỗi 3,5-4 giây, không chuyển cảnh mờ; xen cận mặt và toàn cảnh, zoom vào (punch-in) ở câu đấm; chữ chỉ là HUD nhỏ (bộ đếm, nhãn hạng) và nhãn đặt trong cảnh, không phụ đề chạy.
+- **SFX**: mỗi cú cắt gắn `fast-whoosh` hoặc `swish-whoosh-large`, câu đấm gắn `bass-impact` hoặc `pop-hand`, đổi hạng gắn `notification-ding`, câu hài khựng gắn `record-scratch`, vật lộ ra gắn `camera-shutter-1-shot`; thấp hơn giọng ít nhất 12 dB và không đè lên chữ. Không dùng quá một SFX mỗi 2 giây để khỏi thành tiếng ồn.
+- Chưa kiểm chứng được: chính xác file SFX mà MrBeast dùng. Âm thanh trong video của họ có bản quyền, đã trộn với nhạc, nên KHÔNG tải làm kho; kho SFX trên là bản CC0 tương đương, chọn theo loại tiếng đo được ở các đoạn tham chiếu.
+
+## Bài học video "21 Stand phá luật Stand" (29/11/2026)
+
+- Hình ảnh thật từ JoJo Wiki chọn thủ công: `build/cand.json` + `build/ban.json` (chỉ số bị cấm) qua `build/mkban.py` ra `img/approved.json`; `render.py` chỉ rút ảnh từ danh sách đã duyệt. Ảnh quảng cáo game và ảnh không phải Stand bị loại ở bước này, không phải ở lúc xem video.
+- Tấm "luật" của nhóm lấy hình từ nhóm Stand ngay sau nó (pool của mục kế), không rút ngẫu nhiên: bản đầu hiện ảnh Gyro không liên quan.
+- Ảnh độ phân giải cao lặp lại thì crop chặt hơn mỗi lần lặp (`ex = 1 + 0,38·min(lap,2)`) để cú cắt cứng vẫn đổi khung.
+- Khung 0 của video phải trùng bìa: `cover_card` trong `render.py` vẽ lại đúng thẻ của `style-refs/mrbeast/make_thumb.py` (Bangers 140, khung đỏ viền 8, góc trên phải) và ảnh nền giữ tâm cắt 0,5; `qc_video.py` đo lệch 3,5 (ngưỡng 10). Làm bìa từ ảnh đầu tiên của nhóm hook rồi mới sắp thứ tự ảnh.
+
+## Dựng kiểu phim cho video dài (phim "Mười phút hiểu phần 7", 30/11/2026)
+
+Chủ kênh chê bản đầu ("ủa rồi tưởng edit kiểu mới", "đừng làm giống slide nữa, góc quay các thứ, tham khảo cách dựng lemo-opuscar"): bản đó chép lại render.py cũ (thanh đen phụ đề, khung đỏ đen) và gắn SFX "bụp bụp" mỗi cú cắt. Mẫu đã duyệt và đăng nằm ở `lemo-films/phan-7-10-phut/tools/`; bộ mẫu `assets/template-long/tools/` có `panels.py`, `cine.py`, `abbrev.py`.
+- Kết luận nghiên cứu 29/11 (kênh Nhật, MrBeast, Gigguk) phải được ÁP vào bộ dựng trước khi render: không thanh đen phụ đề, không khung đỏ đen ở bìa/tiêu đề; phụ đề trắng Oswald viền đôi, telop Bangers đập vào kèm rung và đếm số, bìa ba ô nhân vật. Soát `render.py` có còn kiểu cũ không trước khi chạy.
+- Máy quay ảo trên trang manga thật (`panels.py` tách ô bằng XY-cut, `cine.py` quay đẩy vào, kéo ra, lia, nghiêng, xoay nhẹ): chỉ giữ ô có tỉ lệ 0,55-3,6 và rộng ≥ nửa trang, không thì quay cả trang. Ô nhỏ thả trên nền mờ của chính nó bị chê (tờ khung 1 và 10); lọc ô, không thả nổi.
+- Chuyển cảnh theo ngữ pháp lemo-opuscar: câu mới vào bằng đập (slam) hoặc quét chéo, loé ở nhịp mạnh, giật ngang (whip), chia đôi màn hình thỉnh thoảng, chùm cắt nhanh 0,5/0,35/0,25 s trước câu then chốt. `plan.py` gán `s["tr"]`, `render.py` vẽ và `audio.py` đặt tiếng từ cùng nguồn đó. SFX chỉ đặt ở chỗ chuyển và nhịp mạnh, cách nhau ≥1,4 s, không đặt mỗi cú cắt.
+- Màu phim và hạt (`cine.grade`): hạt σ 3,0 với crf 21 ra 855 MB cho 10:39 (σ nặng hơn với crf 18 ra 3,1 GB).
+- Nhạc theo cảm xúc từng nhịp kể (vui, âm mưu, đua, căng, hành động, buồn khi nhân vật mất, quyết tâm, tối khi lật kèo, hài khi cú chốt, ấm ở kết): `PARTS` trong `audio.py` theo chỉ số câu, soát lại mỗi khi kịch bản đổi số câu (30/11 mở đầu thêm 2 câu làm lệch cả bảng). Không nghe được thì đo độ sáng phổ, nhịp, độ to bằng numpy để kiểm tên bài. Ghi nguồn vào `CREDITS.md` của phim.
+- Chưa làm (nói thẳng với chủ kênh): đồng bộ cú cắt theo nhịp nhạc, vòng khoanh telestrator, nhân vật cắt rời, đồ hoạ kiểu Gigguk.

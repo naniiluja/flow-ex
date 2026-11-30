@@ -18,11 +18,8 @@ mp4f = name + ".mp4"
 story_deps = ("story.md", "story-voice.md")
 voice = next((f for f in ("story-vy.txt", "story-voice.md") if ex(f)), None)
 
-def gate_ok():
-    t = read("GATE.md"); m = re.findall(r"(\d+)\s*/\s*13", t)
-    return newer("GATE.md", *story_deps) and bool(m) and m[-1] == "13"
-def listen_ok():
-    return newer("LISTEN.md", *story_deps) and re.search(r"FLAGS 0\b", read("LISTEN.md")) is not None
+def factcheck_ok():
+    return newer("FACTCHECK.md", *story_deps) and re.search(r"^SAI 0\s*$", read("FACTCHECK.md"), re.M) is not None
 def qc_ok():
     if not (ex("QC.pass") and os.path.exists(mp4)): return False
     q = json.load(open(P("QC.pass"))); st = os.stat(mp4)
@@ -32,11 +29,9 @@ G = []
 def g(label, ok, todo): G.append((label, ok, todo))
 if not meme:
     g("FACTS.md (nguồn cho mọi khẳng định)", ex("FACTS.md"), "nghiên cứu, ghi FACTS.md")
-    g("story.md (kịch bản)", ex("story.md"), "viết story.md theo references/script.md")
-    g("GATE.md 13/13 mới hơn kịch bản", gate_ok(), "chạy cổng soát 13 mục, ghi GATE.md")
-    g("GRAMMAR.md mới hơn kịch bản", newer("GRAMMAR.md", *story_deps), "lập bảng vế câu GRAMMAR.md sau lần sửa cuối")
+    g("story.md (kịch bản do Gemini viết)", ex("story.md"), "Gemini viết theo references/gemini-writing.md")
+    g("FACTCHECK.md SAI 0 mới hơn kịch bản", factcheck_ok(), "Claude kiểm dữ kiện, ghi FACTCHECK.md; câu sai thì Gemini viết lại")
     g("bản cho giọng (story-voice.md / story-vy.txt)", voice is not None, "viết bản phiên âm cho giọng")
-    g("LISTEN.md FLAGS 0", listen_ok(), "python3 ~/Developer/lemo-films/style-refs/listen_check.py <film> --short")
     g("giọng voice/*.wav", any(f.endswith(".wav") for f in os.listdir(P("voice"))) if ex("voice") else False,
       "gen Vy v1: zsh ~/Developer/voices/tools/vy_higgs.sh story-vy.txt voice/voice.wav (references/voice.md)")
     g("build/words.json (mốc chữ)", newer("build/words.json", "build/voice.wav") and ex("build/words.json"),

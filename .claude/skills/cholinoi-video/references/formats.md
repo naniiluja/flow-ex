@@ -94,3 +94,5 @@ uv run -q --with numpy --with pillow python tools/render.py && sh tools/mux.sh  
 Sửa lại giọng sau khi đã mở lỗ: chép `voice_paused.wav`/`words_paused.json` về rồi chạy lại từ holes.py (holes.py chạy
 hai lần trên cùng file sẽ mở lỗ đôi). QC video dài: `qc_video.py <mp4> --content --visual-ok` (không `--short`), bìa đặt
 tên `thumbnail.jpg` để QC so khung 0.
+
+- Khán giả video dài kênh phần lớn xem trên TV (28/11/2026: điện thoại 51%, máy tính 27%, TV 19% lượt xem nhưng 37% thời gian xem), TV không bấm được nút đăng ký trên hình. Video dài thêm một câu nói "Thấy hay thì bấm đăng ký để xem phần sau nhé." ngay trước câu chào cuối; nó nằm trong lời đọc, không phải một dữ kiện cần kiểm.

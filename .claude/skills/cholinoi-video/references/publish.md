@@ -74,3 +74,15 @@ Hook `qc_gate_hook.py` chặn upload khi không có `QC.pass` khớp đúng mp4 
 - Mở `/edit`, chờ 6 s. Ô "Video có liên quan" ở (1000,765): bấm, chờ 3 s, thẻ đầu tiên (393,262) là video mới nhất của kênh (kiểm tên), rồi Lưu (1075,83).
 - Cuộn 10 nấc, bấm "Hiện thêm" (270,774), cuộn thêm 15 nấc: ô "Cho phép chèn địa điểm tự động" (243,397) và "Bật tính năng tự động thêm khái niệm" (243,503), bấm bỏ tick, Lưu.
 - Bìa: chỉ tải khi video đã xử lý xong (hàng hình thu nhỏ đã hiện ảnh, trước đó thì trống); `find` "hidden input type=file" lấy ref rồi `file_upload` `thumbnail-9x16.jpg`, Lưu. Tải lại trang, kiểm bìa, ô liên quan và hai ô tick còn giữ, rồi đóng tab.
+
+## Bài học đăng "21 Stand phá luật Stand" (29/11/2026)
+
+- Video dài không có ô "Video có liên quan" (chỉ Short có); video dài chỉ cần playlist, bỏ hai ô tick, màn hình kết thúc.
+- Ô giờ của màn hình kết thúc chỉ nhận khi bấm ba lần, `cmd+a`, gõ `13:31:22`, `Return` (gõ sau một cú bấm thì thành giờ sai). Mẫu "Lấy màn hình kết thúc của video gần đây nhất" đặt ô Đăng ký, ô Video 15 s; thu ngắn cả hai về đúng 8 s của thẻ kết (video 13:40: 13:31:22 tới 13:39:21), ô Video chọn "Video đã tải lên gần đây nhất" thay vì video cố định cũ.
+- Chủ kênh dặn "dẫn toàn bộ Short về video dài mới" mỗi khi có video dài mới: lấy danh sách bằng `playlistItems.list` kênh `UU…` + `videos.list` (`duration` ≤ 3 phút; 29/11 có 50 Short trên 65 video). Mỗi video: `navigate`, chờ 8 s, bấm ô liên quan (1010,795), chờ 5 s (picker tải chậm), bấm thẻ đầu (408,243, là video dài mới nhất), Lưu (1117,87), `zoom` vùng (870,740,1180,838) đọc tên. Tối đa 5 video mỗi `browser_batch` (8 video bị quá thời gian). Lượt hụt gặp ở ô nằm thấp hơn (mô tả dài): thử (1010,798) hoặc cuộn 5 nấc rồi ô ở (1010,405). Soát cuối bằng tải lại từng video, không tin ảnh toast nhỏ.
+
+## Bài học đăng "Mười phút hiểu phần 7" (30/11/2026)
+
+- Mẫu "Lấy màn hình kết thúc của video gần đây nhất" tự đặt cả ô Đăng ký lẫn ô Video vào 8 giây cuối (video 10:39: 10:31:08 tới 10:39:07, ô Video là "Video đã tải lên gần đây nhất"); chỉ cần kiểm và Lưu. Studio chỉ bật ô này khi video đã xử lý xong (hình thu nhỏ hiện thời lượng).
+- Dẫn Short về video dài mới, lô 5 video: chờ 5 s sau khi bấm ô liên quan (3 s hụt 1/50, 5 s hụt 1/45), phóng vùng (560,700,1140,840) sau Lưu để đọc cả toast "Đã lưu thay đổi" và tên video; video nào ô vẫn hiện tên cũ thì làm lại với chờ 7 s. Short đăng bằng file (có hàng "Tên tệp", như Funny Valentine) đẩy ô xuống: cuộn 5 nấc, ô ở (1000,390); lô tự động bấm trượt mà Lưu vẫn mờ nên không đổi nhầm gì.
+- Nhớ kiểm sau cùng: tải lại một vài video (đầu lô, video làm lại, video mô tả dài, video có "Tên tệp") và đọc ô liên quan, không chỉ tin toast.

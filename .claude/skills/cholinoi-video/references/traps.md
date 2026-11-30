@@ -30,3 +30,5 @@
   (locale dấu phẩy làm awk đọc sai số) rồi chèn bằng `insert_pause.py`.
 - Bìa Short tải qua file input ẩn có lúc không ăn dù đã Lưu (Studio giữ khung tự động): luôn tải lại trang xem ô
   "Hình thu nhỏ", sai thì tải lại bìa và Lưu lần nữa.
+- Thông báo "completed" của lệnh nền bọc nhiều bước (`nohup … &`, vòng `until` chờ) có thể tới khi tiến trình con còn chạy: xem log tìm dấu cuối (CHAIN_DONE) và `pgrep` render/ffmpeg rồi mới coi là xong.
+- zsh: `rm -f build/cov/q_*.png` báo "no matches found" khi không có file (dùng `find … -delete`); `U="uv run …"` rồi `$U` không tách từ (viết lệnh đầy đủ hoặc tệp script); `for a in "95 41"` thành một tham số (dùng `${=a}`).

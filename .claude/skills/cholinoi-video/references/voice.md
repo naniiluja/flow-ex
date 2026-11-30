@@ -71,3 +71,22 @@ Chủ kênh nghe trên điện thoại: gửi file nhỏ (720p < 30 MB) thay vì
 - `vy_higgs.sh` chạy qua Bash `run_in_background` thì để lệnh chạy thẳng, KHÔNG đặt `&` bên trong: vỏ ngoài thoát ngay và thông báo "completed" báo xong khi Higgs còn đang gen (2026-11-26, kiểm bằng `ps` và `EXIT` cuối log).
 - Higgs nuốt tên riêng trong câu hỏi ngắn: "Vậy Ferdinand nghỉ hưu kiểu gì?" bị whisper nghe ra "What do you think?" (2026-11-27). Thêm chức danh trước tên ("Vậy bác sĩ Ferdinand…") rồi gen lại ĐÚNG chỉ số câu đó (điểm whisper 0,97). Câu có số ("8,5 trên 10") bị whisper chấm thấp (0,71-0,88) vì viết chữ số khác chữ đọc: chỉ là lỗi chấm, nghe lại rồi giữ.
 - Khựng giữa "khủng long" và chữ sau dù không có dấu phẩy: cắt 0,16 s im lặng số trong `voice.wav`, dời mốc `build/words.json` phía sau đúng chừng đó, whisper hai phía mối cắt để chắc không cắt vào chữ.
+
+## Bài học video 20 Stand ngố (28/11/2026)
+
+- Câu có viết tắt chấm ("J. Geil") bị `higgs_say.py` tách làm hai câu, câu đầu cụt ("Hễ thấy cộng sự J.") đọc vấp. Trong `story-vy.txt` viết "J Geil" (không chấm), đổi số câu rồi dời tên take phía sau, gen lại đúng câu đó (mục "Thêm một câu vào giữa bài"). Phụ đề vẫn lấy chữ của `story.md`, nên `render.py` phải thay "J Geil" thành "J. Geil" khi hiện chữ.
+- `check_pauses.py` báo cờ dấu phẩy "0.00" khi mốc whisper của chữ trước dấu phẩy trùm qua cả khoảng lặng (chữ kết thúc đúng chỗ khoảng lặng KẾT THÚC). Đo `silencedetect` quanh mốc trước: nếu đã có khoảng lặng 0,3-0,4 s ngay trước mốc thì chỉ chỉnh `words.json` (chữ trước kết thúc ở đầu khoảng lặng, chữ sau bắt đầu ở cuối nó), đừng chèn thêm nghỉ, kẻo nghỉ bị dài gấp đôi.
+- Chủ kênh nghe ra chỗ "khựng" ở giữa cụm không dấu phẩy (khoảng lặng 0,16-0,42 s do Higgs tự ngập ngừng: "chui | thẳng", "cành | Locacaca", "một | trong nhóm"). `check_pauses.py` không bắt được loại này, và một máy dò khoảng lặng giữa cụm báo 247 chỗ trong bản 14 phút (phần lớn là nhịp tự nhiên), nên chỉ sửa đúng chỗ chủ kênh nêu: đo khoảng lặng quanh cặp chữ đó rồi chạy `tools/trimgaps.py a:b ...` (cắt giữa khoảng lặng còn 0,04 s, dời `words.json`), nghe lại bằng whisper hai phía, rồi chạy lại audio.py, render.py, mux.sh.
+
+## Bài học video "21 Stand phá luật Stand" (29/11/2026)
+
+- `higgs_say.py` tách câu ở mọi `[.?!…]`, nên chữ viết tắt có dấu chấm ("B.I.G") bị cắt thành mảnh và mọi chỉ số take phía sau lệch. Viết tên đó không dấu chấm ("B I G" hoặc phiên âm một cụm như "bi ai gi") ngay trong `story-vy.txt`. Chỉ số take không bằng số dòng: trước khi gen lại vài câu, đối chiếu `voice.takes/sNNN.txt` với câu cần sửa theo chữ.
+- Chủ kênh chỉ phiên âm đúng chữ đọc hỏng ("bi ai gi"), còn tên đọc được ("Notorious") giữ nguyên gốc. Khi chủ kênh nói "ko cần check, gen lại đi" thì chạy `TRIES=1 vy_higgs.sh story-vy.txt voice/voice.wav <chỉ số>` và không soát lại bằng whisper.
+- whisper không nghe câu đầu tiên của file, nên `words.json` thiếu các từ đó và `plan.py` dừng vì lệch số từ. `tools/postfix.py` chèn lại từ của câu đầu, chèn khe 0,12 s và cắt khe `"từ|từ_kế@giây"` (0,25 s) theo chủ kênh; chạy bằng `uv run -q --with numpy --with soundfile python tools/postfix.py [điểm_cắt]` sau `rebuild_voice.sh`.
+- Cờ `check_pauses.py` ở từ có dấu phẩy mà khoảng lặng kết thúc đúng chỗ từ kế bắt đầu: kéo cuối từ về đầu khoảng lặng (+0,02 s) thay vì chèn thêm khe.
+
+## Bài học video "Mười phút hiểu phần 7" (30/11/2026)
+
+- Dấu chấm của chữ viết tắt ("Dr. Ferdinand") làm Higgs tách câu và chèn khe 0,43-0,5 s: chủ kênh nghe "Dr... khựng Ferdinand". Viết "Dr" không chấm trong `story-vy.txt` khi gen, hoặc cắt khe bằng `trimgaps.py`; sau `holes.py` chạy `assets/template-long/tools/abbrev.py` để `words.json` mang token "Dr" (nếu không `check_pauses` cờ giả 0,00-0,06 s), chữ trên màn hình vẫn in "Dr.".
+- Chỗ khựng chủ kênh nêu bằng chữ ("số... hưởng") có thể không nằm ở mốc whisper: tìm bằng đường độ to (đáy năng lượng 556,98-557,13 s), rồi `trimgaps.py a:b` từ bản `voice` trước khi cắt. Mọi mốc cắt tính trên bản giọng CHƯA mở lỗ clip, rồi mới chạy `holes.py`.
+- Sửa lời một câu cuối (được phong lại thành được phong ấn): `vy_higgs.sh story-vy.txt voice/voice.wav <chỉ số câu>` chỉ gen lại take đó; chờ tiến trình xong hẳn (thông báo nền của lệnh bọc có thể tới sớm), rồi `rebuild_voice.sh` và chuỗi sửa như trên.

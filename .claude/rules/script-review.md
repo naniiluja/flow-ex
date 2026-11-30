@@ -1,5 +1,7 @@
 # Chấm kịch bản và giới hạn cảnh
 
+> **Cập nhật 28/11/2026:** cổng soát bằng máy, bảng 6 mục tự phản biện, `LISTEN.md` và agent kiểm chứng đã bỏ cho video Chô li (chủ kênh: "kệ cha phần máy soát"). Còn lại duy nhất một cổng: Claude kiểm dữ kiện và ghi `FACTCHECK.md` kết bằng `SAI 0`, câu sai dữ kiện thì Claude tự sửa đúng câu đó (không viết lại, không hỏi chủ kênh). Phần dưới giữ làm tư liệu (bảng lỗi viết đã gặp, công thức thời lượng).
+
 Làm sau khi viết (`script-writing.md`) và TRƯỚC khi tạo project hoặc gen audio.
 
 ## Tự phản biện: 6 mục, mỗi mục kèm câu trích dẫn

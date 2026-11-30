@@ -1,4 +1,6 @@
-# Viết kịch bản (đọc trước mỗi lần viết)
+# Viết kịch bản (bộ quy tắc đưa cho Gemini)
+
+> **Từ 28/11/2026 Gemini viết lời đọc, Claude chỉ kiểm dữ kiện** (`references/gemini-writing.md`). Tài liệu này và các rules kèm theo là bộ quy tắc ĐƯA CHO GEMINI (qua `scripts/gemini_bundle.sh`). Phần nào nói "Rem tự viết", "agent không review", "cổng 13 mục", "check_script", "GRAMMAR.md" hay "34 tiêu chí" là quy trình cũ, đã bỏ.
 
 Quy tắc đầy đủ: `flow-ex/.claude/rules/script-writing.md`, `script-fan-voice.md`, `script-review.md`,
 `video-retention.md`, và `write-video-script/references/vi-writing-guide.md`, `style-refs/HUONG-DAN-VAN-PHONG-v2.md`.
@@ -84,3 +86,21 @@ có câu nào nhạt, người lạ nghe một lần có theo kịp không. Nh�
 - Hook gọi tên người nói của câu clip dùng làm cold open phải xác nhận bằng phụ đề Anh hoặc nghe lại, không suy từ ngữ cảnh: Rem gán câu 「スタンドの形!」 cho Gyro, chủ kênh sửa "giọng ban đầu là của Johnny". Sửa tên thì sửa cả `story.md`, `sub.md`, `story-vy.txt`, nhãn phụ đề `CUES` trong `render.py`, gen lại các câu đổi bằng `vy_higgs.sh … [i,j]`, và ghi dòng sửa vào GATE, GRAMMAR, FACTS.
 
 - Bản "lan man, nghe còn không hiểu" (Short Spin của Gyro, 2026-11-25, chủ kênh chê bản 5): một đoạn một ý theo thứ tự nghe được (hook, nguyên nhân, đối thủ, hệ quả, đòn kết); thuật ngữ trung tâm gọi đúng tên chính thức ("hình chữ nhật có tỉ lệ vàng") và giải thích ngay một câu; đọc trang truyện để biết thứ nào là bản gốc, thứ nào chỉ là bản sao (khoá thắt lưng, bàn tay chỉ là bản sao), rồi chỉ nói thứ gốc.
+
+## 34 tiêu chí, mỗi tiêu chí một đầu việc (chủ kênh, 28/11/2026)
+
+Mọi video Chô li nói: tạo 34 đầu việc trước khi viết chữ đầu tiên và làm tới khi cả 34 xong.
+- G1-G13: `style-refs/script-gate.md` (máy, ngữ pháp, từ ngữ, chữ không ai nói, chủ vị, "mình", giọng Jian, câu đùa, FACTS, bằng chứng, không agent, bản cho giọng, meme/clip).
+- R1-R6: `script-review.md` (hook, chi tiết cụ thể, xoá câu thừa, kết vòng hook, đọc to, người lạ theo kịp).
+- F(a)-F(g): `script-fan-voice.md` (móc, quan điểm ngôi thứ nhất, lý do bằng canon, "hãy tưởng tượng", đùa mỗi 15 giây, kết đối chiếu, từ lóng).
+- S1-S8 (output style chống văn máy): không em-dash; không mở bằng cụm sáo rỗng; không lặp một khuôn cảm thán; không tóm tắt lại ở cuối; không tính từ hoa mỹ rỗng; xen câu ngắn câu dài; ẩn dụ chỉ khi hợp; thuật ngữ khó giữ gốc kèm giải thích ngắn.
+Lối viết là lối Jian (`caesar-what-if.md`) cộng từ lóng game/fandom (OP, ulti, solo, bay màu, cục tạ, buff, nerf, gánh team, toang, bá đạo, hổ báo, cá mè một lứa...), mỗi từ lóng không lặp quá hai lần và phải nghe hiểu ngay.
+
+## Viết đúng nghĩa ngay từ đầu (chủ kênh hỏi "lần nào cũng phải soát", 28/11/2026)
+
+Lỗi lọt qua ở phim "Hai mươi Stand ngố" không phải chính tả (máy bắt được) mà là NGHĨA: nhắc thứ chưa nói ("người mình kể ở hạng hai" khi hạng hai chưa tới), câu vòng tròn ("cái làm cậu thua là ngố thiệt"), chi tiết Rem tự thêm không có trong FACTS ("cành cây trong tay"), ví von không khớp ("như một Stand làm bằng cát"). Máy không bắt được loại này, nên chặn ở lúc viết:
+1. Viết từng mục một, mỗi câu kể phải trỏ được tới một dòng FACTS.md. Không có dòng thì không viết (chỉ được thêm nhận xét của người kể, không thêm sự kiện).
+2. Câu đùa và ví von chỉ thêm khi mô tả đúng vật đó (chất nhầy thì ví với nhầy, không ví với cát). Không có ví von đúng thì để câu trơn.
+3. Mỗi câu chốt "cái làm X thua là …" phải nêu hành động hay tính cụ thể, khác với chữ đã dùng để mô tả ở trên (không "ngố" chốt "ngố").
+4. Không dùng quy chiếu tới mục khác ("hồi nãy", "sắp kể", "tập này", "ở hạng N") trừ khi mục đó đã nói xong trước hoặc đã được nêu tên; chạy `grep -n "hồi nãy\|sắp kể\|tập này\|ở hạng" story.md` sau mỗi mục.
+5. Sau MỖI mục (không chờ viết xong cả phim) chạy `check_script.py` và đọc to mục đó một lần với câu hỏi "người chưa xem có hiểu từng câu không?".

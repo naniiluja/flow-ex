@@ -61,30 +61,17 @@ chương/tập, nguồn Nhật, khung anime), trạng thái. Câu hỏi sâu th�
 `flow-ex/reports/`. Chi tiết wiki không dẫn khung thì phải tự xem khung trước khi làm payoff, phần còn lại nói là "fan
 đoán". Không Flow-gen nhân vật canon chưa có thiết kế chính thức.
 
-### 3. Kịch bản `story.md` (Rem tự viết)
+### 3. Kịch bản `story.md` (Gemini viết, từ 28/11/2026)
 
-Đọc `references/script.md` trước khi viết chữ đầu tiên. Điểm cốt lõi: viết cả chuyện thành văn xuôi liền trước, theo lối viết của
-Jian (bản mẫu Caesar là video của Jian) nhưng bằng phương ngữ Nam (hổng, vô, y chang; KHÔNG dùng "khứa", chủ kênh cấm 2026-11-19), câu đùa thay vào chữ của
-chính câu đang kể (biệt danh, hình ảnh tầm thường cho quyền năng, so sánh làm vị ngữ), không bao giờ là câu chêm cuối đoạn, tên Stand giữ nguyên gốc, hỏi lại câu hook ngay trước payoff, kết bằng "Chô li nói, và Chô li chào các bạn." hoặc
-cú chốt, không lời hứa "cuối video…". Không giao agent viết hay review kịch bản (chủ kênh cấm từ 2026-11-07).
+**Gemini viết, Claude kiểm dữ kiện và chỉ sửa câu sai dữ kiện** (chủ kênh, 28/11/2026: "kệ cha phần máy soát đi... gemini viết hay hơn, claude check fact rồi sửa mấy câu sai fact thôi"). Rem không tự viết lời đọc, không sửa văn Gemini ngoài các câu sai dữ kiện. Quy trình đầy đủ (gom tệp, điều khiển Gemini qua Chrome, ghép phần, bẫy) ở `references/gemini-writing.md`; tệp tải lên gom bằng `scripts/gemini_bundle.sh`. Bộ quy tắc giọng (lối Jian, phương ngữ Nam, không "khứa", câu đùa thay vào câu đang kể, tên Stand giữ gốc, hỏi lại hook trước payoff, ...) vẫn nằm trong `references/script.md` và các rules, nhưng giờ là TÀI LIỆU ĐƯA CHO GEMINI, không phải bảng Rem chấm.
 
-### 4. Cổng soát kịch bản (máy + Rem)
+### 4. Kiểm dữ kiện (Claude) và viết lại (Gemini)
 
-Chạy hết, ghi bằng chứng vào `GATE.md` (13 mục của `style-refs/script-gate.md`, báo "x/13", không nói "đã soát" khi thiếu):
-
-```bash
-python3 ~/Developer/projects/flow-ex/.claude/skills/write-video-script/scripts/check_script.py story.md
-uv run --with "underthesea[deep]" --with torch python -I ~/Developer/lemo-films/style-refs/check_clauses.py story.md
-python3 ~/Developer/lemo-films/style-refs/listen_check.py <film> --short     # ghi LISTEN.md, cần FLAGS 0
-```
-
-Sau MỌI lần sửa `story.md`, dù một chữ, lập lại bảng vế câu `GRAMMAR.md` (câu | vế | chủ ngữ | vị ngữ | lỗi). Rút ngắn
-bằng bỏ cả câu, không bóp chữ trong câu: bóp chữ là cách các lỗi thiếu chủ ngữ lọt qua sau khi đã soát.
+Claude đối chiếu từng khẳng định với `FACTS.md`, JoJo Wiki (WebFetch) và bản chép video nguồn, ghi `FACTCHECK.md`: bảng câu sai | nguồn đúng, mục LỆCH (wiki và video cãi nhau) hỏi chủ kênh, kết bằng dòng riêng `SAI 0` khi hết lỗi. Có câu sai thì Claude tự sửa đúng những câu đó, tối thiểu, không viết lại cả đoạn và không hỏi chủ kênh (chủ kênh 28/11: "chỉ sửa những chỗ sai fact chứ không được sửa toàn văn"); wiki và video nguồn cãi nhau thì theo wiki. Rồi kiểm lại câu vừa sửa. Hook giọng chặn gen cho tới khi `FACTCHECK.md` có `SAI 0` và mới hơn `story.md`. Đã BỎ: cổng 13 mục, `check_script.py`, `check_clauses.py`, `listen_check.py`, `GRAMMAR.md`, 34 đầu việc G/R/F/S, agent Opus review (các tài liệu cũ nhắc tới chúng là tồn dư).
 
 ### 5. Chủ kênh duyệt kịch bản
 
-Đưa toàn văn `story.md` kèm danh sách câu đùa và chỗ chưa chắc. Bản đã duyệt thì giữ nguyên văn; sau đó chỉ đề xuất sửa
-lỗi thật, tối thiểu, và chỉ áp phần chủ kênh nhận. Nếu chủ kênh chê, viết lại theo đúng lời chê rồi soát lại từ cổng 4.
+Đưa toàn văn bản Gemini kèm danh sách mục LỆCH. Bản đã duyệt thì giữ nguyên văn; chủ kênh tự sửa chữ ("Chô li nói" thành "Chô li", 28/11) thì áp đúng chỗ đó. Chủ kênh chê thì đưa lời chê cho Gemini viết lại, rồi kiểm dữ kiện lại.
 
 ### 6. Bản cho giọng và giọng đọc
 
@@ -146,6 +133,7 @@ nhạc, phiên âm A/B trong lúc chờ duyệt kịch bản).
 - `references/visual.md`: render.py, footage, bìa, vòng/nhãn, nhạc, meme.
 - `references/publish.md`: chuỗi đăng, Studio, playlist, mô tả, bẫy YouTube.
 - `references/traps.md`: bẫy kỹ thuật đã gặp (ffmpeg, whisper, shell) và cách tránh.
+- `references/gemini-writing.md`: Gemini viết lời đọc, Claude kiểm dữ kiện (từ 28/11/2026), cách điều khiển Gemini qua Chrome; `scripts/gemini_bundle.sh` gom tệp tải lên.
 - `scripts/film_status.py`, `scripts/new_film.sh`; `assets/template-short/tools/` (render, audio, mux, pauses,
   timing, sheet của Short Johnny), `assets/template-meme/tools/build.py` (meme Diego giọng DIO),
   `assets/template-long/tools/` (bộ dựng 16:9 của video dài DIO thắng ở Cairo: render, holes, audio nhiều bài, find_cut,
