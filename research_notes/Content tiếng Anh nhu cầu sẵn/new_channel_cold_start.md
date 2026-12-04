@@ -1,0 +1,158 @@
+# New YouTube Shorts channel cold start: first distribution, 30-day test plan, success criteria (as of 2026-11-27)
+
+Research method note: the WebSearch tool was unavailable (403) for the whole session. Sources were found by fetching YouTube Help pages, blog.youtube, vendor blogs and Google News RSS listings directly. Several primary items could not be fetched in full (the Creator Insider videos themselves, the Aug 2026 "What are 'Engaged' Views" blog post, the Beaupré Sept 2026 interview); where a statement reaches me only through a press or vendor summary, it is flagged "secondhand". I did NOT verify the requester's own examples (AfterMatt, jootmilk, SpecteRed, FactoraX, Medico Rani). Statements from before 2025 are flagged [PRE-2025]. The binomial rule in section 4 is my own arithmetic, not a published method.
+
+## 1. How the Shorts feed seeds a new video (testing in small batches; which signals matter)
+
+### Takeaway
+YouTube has said publicly (2023, product lead Todd Sherman) that some algorithms look for a "seed audience" and reach then grows or tapers, which is why Shorts "get stuck"; the exact batch sizes, thresholds and signal weights are not published. Official documents name only broad signals (what viewers choose to watch or skip, likes, surveys); viewed-vs-swiped, average percentage viewed, replays and shares are metrics shown in Studio, but no official source I could fetch gives their weights.
+
+### Cited Findings
+- Sherman (YouTube Shorts product lead), reported Aug 2023 [PRE-2025]: long-form is driven by people deliberately tapping a video, while Shorts users swipe without knowing what comes next; Shorts therefore favors a more diverse feed. Some algorithms look for an initial audience: "seed audience" that may enjoy the video, after which reach may grow or taper off, "which is why Shorts can seem stuck". — [TechCrunch, 25 Aug 2023](https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/)
+- Same source: not every swipe counts as a view; a view is meant to show some intent to watch against a "meaningful threshold" that YouTube does not publish. [PRE-2025] — [TechCrunch 2023](https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/)
+- Same source: no ideal length; posting more does not help, quality matters more than quantity; posting time not a factor except for news; deleting and reposting Shorts is discouraged because it may look like spam. [PRE-2025] — [TechCrunch 2023](https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/)
+- Official: YouTube's general recommendation signals are what viewers watch and do not watch, likes/dislikes, "Not interested", survey responses, with watch time and viewer satisfaction mattering more than likes (likes are "among hundreds" of signals). Nothing Shorts-specific on weights. — [YouTube Help: performance FAQ](https://support.google.com/youtube/answer/141805?hl=en); [How YouTube Works: recommendations](https://www.youtube.com/howyoutubeworks/product-features/recommendations/)
+- Official: since 31 Mar 2025 a Short "view" counts every start or replay with no minimum watch time; the old metric is now "Engaged views" (monetization is based on engaged views). — [YouTube Help: Get started creating Shorts](https://support.google.com/youtube/answer/10059070?hl=en)
+- Official Studio definitions: "Stayed to watch" = percentage of times viewers stayed past the initial seconds of a Short; "Engaged views" = views that stayed past the initial seconds, excluding loops; "Average percentage viewed" = average portion watched among those who stayed to watch; "Shorts feed" traffic source = traffic from the Shorts vertical viewing experience. — [YouTube Help: Understand your content performance](https://support.google.com/youtube/answer/12220281?hl=en)
+- Shorts viewing reach is overwhelmingly feed-based: Jenny Hoyos (creator, in a YouTube-hosted conversation with Sherman, Jan 2025) "99.9% of the views are coming from the Shorts feed". — [blog.youtube Shorts deep dive](https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/); the 99.9% figure is repeated as Sherman's own number in [PPC Land, Jul 2026](https://ppc.land/youtube-ends-2-year-wait-for-shorts-thumbnails-but-blocks-a-b-testing/) (secondhand attribution).
+- Third-party (vidIQ, updated Oct 2026) repeats an "explore and exploit" two-phase description attributed to Sherman, plus advice (retention, viewed-vs-swiped as hook measure); its "exploit ceiling" explanation is vidIQ's own interpretation. — [vidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/)
+- Third-party, unsourced: vidIQ's general algorithm page says the test audience is "roughly 10 to 100 viewers" with no citation. — [vidIQ](https://vidiq.com/blog/post/understanding-youtube-algorithm/) (treat as folklore)
+- Third-party data point on retention: an April 2023 study of 5,400 Shorts from 33 channels (Paddy Galloway, reached via Shortimize's secondhand summary) found best performers usually had 70%-90% of viewers choose to watch ("stayed to watch") and Shorts under 60% rarely did well; the author said a high rate does not guarantee success; predates the Mar 2025 view-counting change. [PRE-2025] — [Shortimize retention post, updated Nov 2026](https://www.shortimize.com/blog/youtube-shorts-retention-rate)
+- Third-party: Shortimize says YouTube describes no fixed phases or view-count ladders ("500 then 5,000" is unofficial) and that YouTube publishes no weights for Shorts. — [Shortimize](https://www.shortimize.com/blog/how-does-youtube-shorts-algorithm-work)
+- No official source I could fetch states how heavily replays, shares, or comments weigh in Shorts ranking. vidIQ's claim that likes were "re-weighted lower than comments in 2024" is unsourced. — [vidIQ](https://vidiq.com/blog/post/understanding-youtube-algorithm/)
+
+### Inferences
+- The consistent official picture (seed audience, then expand or taper, unpublished "meaningful view" threshold) supports treating the first hours as a measurement of the video, not of the channel. A video that fails the first batch is never shown wider. This matches a channel with 6/2/0 views: those videos almost certainly never passed the seed round (inference; check "Shown in feed" to confirm they were not shown at all).
+- Because a view now counts on any start, "views" alone is a weak quality signal; "Shown in feed", stayed-to-watch and engaged views are the more informative columns.
+
+### Gaps
+- No primary source gives batch sizes, thresholds, or relative weights of swipe-away, APV, replays, likes, shares. The Creator Insider interview video (Sherman) could not be read; only secondhand summaries.
+- The Aug 19, 2026 blog.youtube post "What are 'Engaged' Views on YouTube?" exists (found in a Google News listing) but could not be fetched.
+
+## 2. Do channel age, subscribers, rename, niche focus or cadence matter for first views? Rename/switch: reset or penalty? New channel better?
+
+### Takeaway
+Official statements (strongest: Rene Ritchie, Creator Insider, 24 Nov 2026) say there is no channel-wide score in the algorithm and that a video's success is largely per video and per audience, but that changing topic means rebuilding an audience. I found NO official statement that a rename resets or penalizes a channel, and no evidence that a new channel is faster. Subscriber count and upload frequency are officially described as poor predictors of views.
+
+### Cited Findings
+- Ritchie (YouTube Creator Liaison) on Creator Insider "Variety Content on YouTube", 24 Nov 2026 (as reported by PPC Land; the video was not watched): "There's no sort of like channelwide score in the algorithm." An off-topic video from a channel averaging a million views "you might get 10 views or you might get 10 million views." Each topic change means rebuilding an audience (could have "bigger potential" or "smaller potential"). Viewers who expect one kind of content may leave when the subject changes ("disconnect"). Ritchie and Kyle Monahan (head of content strategy) both said an "anchor point" (personality, format, perspective, mission, storytelling structure) helps a varied channel hold together; Monahan: the "variety fails" myth is "a lot more nuanced"; changing several variables at once (style, lighting, length) makes it hard to tell what works. They gave examples, not data or policy. — [PPC Land, 25 Nov 2026](https://ppc.land/off-topic-videos-can-draw-10-views-or-10-million-youtube-tells-creators/)
+- Same PPC Land piece, secondhand: a separate Sept 2026 Creator Insider interview with Todd Beaupré said rankings differ per viewer and subscribers are shown different recommendations from non-subscribers (original not read). — [PPC Land](https://ppc.land/off-topic-videos-can-draw-10-views-or-10-million-youtube-tells-creators/)
+- Official Help: "Subscriber count doesn't reflect how many viewers watch your videos"; "Upload frequency isn't correlated with view growth"; breaks "aren't correlated with view changes" (audience may need time to warm up); channel recommendation traffic can fall when uploads are less frequent than usual or the topic declines. Switching a video from unlisted to public does not hurt performance. — [YouTube Help: performance FAQ](https://support.google.com/youtube/answer/141805?hl=en)
+- Official blog (Sept 2021) [PRE-2025]: recommendations drive viewership "even more than channel subscriptions or search"; "there's an audience for almost every video". — [blog.youtube: On YouTube's recommendation system](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/)
+- Official: channel reputation/quality is a recommendation consideration (How YouTube Works) but the page gives no detail on size or age. — [How YouTube Works](https://www.youtube.com/howyoutubeworks/product-features/recommendations/)
+- Official Help on handles: choosing or changing a handle auto-creates a handle URL; custom URLs can no longer be set. The page says nothing about any effect on performance. — [YouTube Help: custom URLs](https://support.google.com/youtube/answer/2657968?hl=en)
+- Sherman, 2023 [PRE-2025]: posting volume does not help; quality matters. — [TechCrunch 2023](https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/)
+- Shortimize (vendor) cites YouTube Help as saying one weak video "does not penalize the channel", and states there is no official new-channel distribution statement and no subscriber or view threshold that unlocks reach. Secondhand; I did not locate the Help sentence itself. — [Shortimize](https://www.shortimize.com/blog/how-does-youtube-shorts-algorithm-work)
+- Third-party, unsourced vidIQ claims: "New channels CAN appear on Home if packaging and retention are strong"; channels under 1,000 subscribers are "30% of new videos in the top 100 of trending topics in niche categories"; "clearer niche, easier to find your audience"; Kyle Searcy 1.4K to 54K subs in five months (vendor case study, anecdotal). — [vidIQ](https://vidiq.com/blog/post/understanding-youtube-algorithm/)
+- 2022 context [PRE-2025]: Beaupré said YouTube separated Shorts watch history from long-form watch history, so Shorts viewing is not used to recommend long-form. Possibly superseded; vidIQ's own Aug 2022 piece appears to conflict, and I could not resolve it. — [vidIQ, 27 Jul 2022](https://vidiq.com/blog/post/youtube-shorts-long-form-viewers-algorithm/)
+- Social Blade/analytics-firm "channel age" effects: nothing found.
+
+### Inferences
+- If there is no channel-wide score, then a rename, or a niche change after only 3 near-zero videos, carries no documented algorithmic penalty; the 3 prior videos (6/2/0 views) are not meaningful "reputation" to lose. The practical cost of changing topic is audience expectation, which is near zero with 2 subscribers.
+- A new channel therefore has no documented speed advantage over the renamed one. The real argument for starting fresh is hygiene (a clean Shorts tab and a profile coherent with the new topic), not algorithm reset. This is inference, not a YouTube statement; no source tested it.
+- Because YouTube says frequency is not correlated with view growth, cadence should be set by what you need for a statistically useful test (section 4), not by expected algorithmic reward.
+- The "anchor point" idea implies that within the test you should hold format, voice, length and visual style constant and vary only topic or hook, so results are interpretable.
+
+### Gaps
+- No official statement on rename effects or "start a new channel vs keep" found; no controlled data.
+- The Ritchie/Beaupré claims are via PPC Land, not read from the videos.
+- Impact of channel age: no source found.
+- Anecdotes the requester cited (tiny channels with one viral Short) are not verified here; they are consistent with "per-video score" but also with survivorship bias.
+
+## 3. Realistic distributions of views for new Shorts channels
+
+### Takeaway
+I found no published dataset that specifically gives the share of a NEW channel's Shorts under 100 views or the breakout rate. The closest data (Shortimize, Jan-Oct 2026) shows a heavily skewed distribution for tracked channels (median ~1,150 week-one views, about 1 in 20 above 100,000) but its sample is mostly brands, agencies and creator programs, so it likely overstates what a 2-subscriber channel gets.
+
+### Cited Findings
+- Shortimize, 17,037 public Shorts posted 1 Jan to 15 Oct 2026 from 5,541 tracked channels ("mostly brands, agencies and creator programs"), views measured 6-8 days after posting: median about 1,150; top 25% at 4,800+; top 10% at 31,800+; top 1% at 1.5M+; about 1 in 20 above 100,000 in a week. Vendor data, methodology not independently reviewed. — [Shortimize](https://www.shortimize.com/blog/best-time-to-post-youtube-shorts)
+- Same source: day-of-week differences are within noise (every likely range includes zero). — [Shortimize](https://www.shortimize.com/blog/best-time-to-post-youtube-shorts)
+- Metricool 2026 study of 799,718 videos from 71,177 accounts (28 Jul 2026): only 11% of accounts under 10K followers grew between 2025 and 2026; overall views up but average view duration down. — [Metricool](https://metricool.com/youtube-study/); contradicted in tone by Shortimize's paraphrase that accounts under 10K "had the strongest gains" — [Shortimize](https://www.shortimize.com/blog/how-does-youtube-shorts-algorithm-work). The two summaries disagree; I trust the Metricool page itself over the paraphrase, but only the landing page (not the 40-page study) was readable.
+- Metricool 2026, reported by Shortimize: average Short view duration about 16 seconds, down about 67% in a year while Shorts views rose over 127%. — [Shortimize](https://www.shortimize.com/blog/youtube-shorts-retention-rate)
+- vidIQ (Jul 2026): "a few breakout Shorts usually carry most of the total"; it gives no breakout rate. Nate Black (35 billion Shorts views study, no methodology found) said channels with at least 200 Shorts tend to see steadily rising views (anecdotal/third-party). — [vidIQ 90-day plan](https://vidiq.com/blog/post/10-million-youtube-shorts-views-90-day-plan/); [vidIQ algorithm](https://vidiq.com/blog/post/youtube-shorts-algorithm/)
+- Context for success criteria: YPP Shorts thresholds are 10M Shorts views in 90 days (with 1,000 subs) now, doubling to 20M from 1 Feb 2027 (vidIQ, Shortimize, RouteNote headlines; not read from the YouTube post). — [vidIQ](https://vidiq.com/blog/post/10-million-youtube-shorts-views-90-day-plan/)
+
+### Inferences
+- A heavy-tailed distribution (median ~1k, top 10% ~30x median in the vendor sample) is consistent with "one viral among many at 400-4,600 views" patterns the requester saw (FactoraX, Medico Rani). The breakout rate for a zero-audience channel is unknown; assuming 5-15% per Short above 1,000 views is a planning guess, not a measured figure.
+- Brand/agency-heavy samples probably have better production and some existing audience; expect a new channel's median below 1,150, so a 100-view floor is a more honest "is it seeding at all" check.
+
+### Gaps
+- No published share-under-100-views or breakout-rate for new Shorts channels (searched via vendor blogs only; search engine unavailable). Social Blade, Tubular, Tubefilter data posts not located.
+- Metricool's full study (breakdown by account size) is gated.
+
+## 4. Metrics, decision rule, cadence for a 20-30 video test (including binomial logic)
+
+### Takeaway
+Treat the test as a binomial experiment on "breakout" (say a Short over 1,000 views in 7 days): if the true breakout rate were 10%, 30 videos give about a 96% chance of seeing at least one; if it were 5%, you need about 60. Recommended: ship 25-30 Shorts over about 30 days in one fixed format, judge on median views, share above 1,000, stayed-to-watch and Shown in feed, and decide at video 25-30 (not earlier), with a stop rule that tolerates the possibility the topic is fine but the execution is not. All thresholds below are my proposals, not YouTube benchmarks.
+
+### Cited Findings
+- Official: upload frequency is not correlated with view growth; Sherman: posting more does not help, quality matters more. — [YouTube Help](https://support.google.com/youtube/answer/141805?hl=en); [TechCrunch 2023](https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/) [PRE-2025]
+- Metricool 2026 correlational finding: best result per Short at 2-4 uploads per week (the Metricool page itself attributes the 2-4/week sweet spot to long-form and says Shorts' "ceiling is higher" without a number; Shortimize states it as a per-Short finding). Treat as weak. — [Metricool](https://metricool.com/youtube-study/); [Shortimize](https://www.shortimize.com/blog/how-does-youtube-shorts-algorithm-work)
+- vidIQ 90-day plan cadence: 30 ideas researched, batch-record 15, publish 1-2 per day; if growth is far below pace, change the format before increasing volume. Third-party advice. — [vidIQ](https://vidiq.com/blog/post/10-million-youtube-shorts-views-90-day-plan/)
+- vidIQ/Shortimize measurement hygiene: check average percentage viewed after the Short has been live at least 48 hours; compare against your own median or last 10-20 Shorts; repeat A/B tests; look for patterns across several Shorts, not one. Third-party. — [vidIQ](https://vidiq.com/blog/post/10-million-youtube-shorts-views-90-day-plan/); [Shortimize](https://www.shortimize.com/blog/how-to-analyze-youtube-shorts-performance)
+- Galloway 2023 stayed-to-watch bands (under 60% rarely wins; 70-90% typical of best performers) is the only numeric retention benchmark found. [PRE-2025] — [Shortimize](https://www.shortimize.com/blog/youtube-shorts-retention-rate)
+- Ritchie/Monahan, Nov 2026: changing multiple variables at once makes it hard to tell what works. — [PPC Land](https://ppc.land/off-topic-videos-can-draw-10-views-or-10-million-youtube-tells-creators/)
+- Hook testing tool announced Sept 2026: upload up to three cuts of a video and see retention curves; unclear if Shorts are included, no release date ("coming soon"). — [PPC Land, 27 Sep 2026](https://ppc.land/youtube-to-test-up-to-3-versions-of-one-video-on-real-viewers-shorts-too/)
+
+### Inferences (my own reasoning; flagged as not sourced)
+- Binomial arithmetic. If each Short independently has breakout probability p, P(zero breakouts in n) = (1-p)^n. For p=0.10: n=20 gives 12.2%, n=25 gives 7.2%, n=30 gives 4.2%. For p=0.15: n=15 gives 8.7%, n=20 gives 3.9%. For p=0.05: n=20 gives 35.9%, n=30 gives 21.5%, n=60 gives 4.6%. "Rule of three": n of about 3/p to be 95% sure of seeing at least one if the rate is p. Consequence: 0 breakouts in 30 Shorts rejects "p is 10% or higher" at the 5% level but does NOT reject a 3-5% rate; so a stop after 30 only says "this topic, as executed, is not a 10%-breakout machine".
+- Caveats on the binomial model: videos are not independent (same channel, format, evolving execution), event-driven fandom topics have time-limited demand windows (a slow Short on a stale episode is not a draw from the same distribution), and 30 videos does not distinguish topic failure from execution failure. Reduce this by fixing format and varying only topic/hook, and logging which are event-driven.
+- Proposed metrics per Short (read at 48 hours and 7 days): Shown in feed; Viewed % (viewed vs swiped away); stayed-to-watch and average percentage viewed; views; likes per view. Channel-level over 25-30 Shorts: median 7-day views; share above 1,000; share above 100 (a "was it seeded" check); best Short; stayed-to-watch median.
+- Proposed decision rule at video 25-30 (own heuristic, to be adjusted after the first 10):
+  - Continue/scale: at least 3 of 25 (12%) above 1,000 views, OR any above 10,000, AND median at least 150 views, AND median stayed-to-watch at or above about 65-70%.
+  - Change one variable (hook, topic within same fandom, length) and run 15 more: 1-2 breakouts above 1,000 with median under 150, or median Viewed % under 60%.
+  - Stop this topic or format: 0 above 500 and median under 50 after 25 Shorts that met the production-quality checklist. Do not stop earlier than about 15-20 unless Shown in feed is near zero for all (which means distribution is blocked, not rejected; check for reused-content flags, claims, or channel issues).
+  - Evaluate at feed-shown level too: if Shown in feed is under about 100 for most Shorts, the seed round is not even running; fix packaging, original-content and policy issues before judging the topic.
+- Cadence: since YouTube says frequency is not rewarded, the case for volume is purely sample size and learning speed. 25-30 videos in 30 days is about 5-7 per week, above Metricool's weak 2-4/week finding; accept it only if quality per video does not drop. If quality drops, 15 well-made videos with 2 clear variants each beats 30 rushed ones.
+- Success criteria should also be written as ranges because breakouts are heavy-tailed: the median is the stability metric, the share above 1,000 is the breakout metric, and the single best Short is the existence proof.
+
+### Gaps
+- No published breakout-rate baseline for new channels; the 5/10/15% p values are planning scenarios.
+- No official statement on how many Shorts are "enough" to evaluate a channel.
+
+## 5. Title, cover (thumbnail), first-two-seconds hook and length best practices
+
+### Takeaway
+Official: Shorts can be up to 3 minutes (for uploads on or after 15 Oct 2024); YouTube gives no ideal length and no reach statement for 3-minute Shorts. Official/creator guidance on hooks is "one second" (Hoyos) to first 1-3 seconds (vidIQ). Shorts thumbnails matter little for feed discovery (99.9% of views are from the feed) but YouTube added custom Shorts thumbnails in 2026, mainly for homepage, channel page and TV surfaces.
+
+### Cited Findings
+- Official: "You can now create YouTube Shorts up to three minutes in length"; square or vertical videos up to 3 minutes uploaded on or after 15 Oct 2024 are classified as Shorts; earlier uploads remain long-form. A Short over one minute with an active copyright claim is blocked globally (no channel penalty); behavior for Shorts under one minute is unchanged. The page gives no guidance on thumbnails and no statement on reach by length. — [YouTube Help: Understand three-minute Shorts](https://support.google.com/youtube/answer/15424877?hl=en)
+- Sherman 2023: no ideal length, use what the story needs (at that time Shorts max was 60 s). [PRE-2025] — [TechCrunch 2023](https://techcrunch.com/2023/08/25/youtube-demystifies-the-shorts-algorithm-views-and-answers-other-creator-questions/)
+- Sherman/Hoyos Jan 2025: Hoyos builds each Short from "bits" (mini-stories); Sherman describes creators making clips of about 15 seconds that capture a mood or scene. — [blog.youtube Shorts deep dive](https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/)
+- Hoyos (creator, not YouTube staff) on hooks: "you have one second to hook someone, especially on Shorts"; she uses shock, intrigue, satisfaction. — [blog.youtube Shorts deep dive](https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/)
+- Official: Studio's "Get feedback" button analyzes a video's hook, pacing and more. — [YouTube Help: Get started creating Shorts](https://support.google.com/youtube/answer/10059070?hl=en)
+- Third-party length data: "Shorts that are either 13 or 60 seconds long tend to perform best" (Nate Black, 35 billion Shorts views; no methodology, date or data published). Shortimize repeats a bimodal 13 s / 60 s pattern and says 30-45 s underperforms but engaging 30 s Shorts still work; no performance data for 3-minute Shorts ("data is still emerging"). — [vidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/); [Shortimize](https://www.shortimize.com/blog/video-length-sweet-spots-tiktok-reels-shorts)
+- vidIQ (Jul 2026) guidance (third-party): get to payoff or tension in the first 2 seconds; skip intros/logos; setup-escalation-payoff; bold captions in the lower third away from UI buttons; 15-35 s for quick payoffs, 60 s+ only for mini-tutorials/stories; end where the Short began so replays count as views; title states the payoff or opens a curiosity loop ("I Tested Every Free Editing App So You Don't Have To" vs "Editing Apps Review"); one or two relevant hashtags or none; Shorts over 60 s with claimed music are blocked. — [vidIQ](https://vidiq.com/blog/post/10-million-youtube-shorts-views-90-day-plan/)
+- Thumbnails: YouTube said in 2024 Shorts thumbnails were not planned because most views come from the feed [PRE-2025]. Custom Shorts thumbnails rolled out first to YPP channels (June/July 2026, Creator Insider 25 Jul 2026), desktop upload only at first, no A/B testing for Shorts thumbnails; thumbnails show on homepage, channel pages and TV rows (Shorts generated two billion monthly TV viewing hours per a June 2026 disclosure); by 24 Nov 2026 all creators can add custom Shorts thumbnails. — [PPC Land, 26 Jul 2026](https://ppc.land/youtube-ends-2-year-wait-for-shorts-thumbnails-but-blocks-a-b-testing/); [Social Media Today, 24 Nov 2026](https://www.socialmediatoday.com/news/youtube-enables-custom-shorts-thumbnails/875687/)
+- Official packaging principle: titles and thumbnails should accurately represent the content; misleading or clickbait packaging can turn viewers away or lead to removal. — [YouTube Help: performance FAQ](https://support.google.com/youtube/answer/141805?hl=en)
+- Not found: any large-scale analysis tying Shorts titles to reach; hook-timing numbers from a named large dataset (only vendor advice).
+
+### Inferences
+- For a fandom/event channel where demand exists, the title mostly matters for search and the Shorts tab context, while the video's first second and the opening frame decide feed performance (hook is the unit of competition because Shorts are swiped).
+- A short (15-35 s) format keeps the test cheap, raises completion odds, and makes stayed-to-watch and replay signals easier to win; the 13 s/60 s bimodality is unverified, so use it only as a hypothesis to test across your own set.
+- Any 3-minute test would add music-claim risk (Content ID blocks above 60 s); keep the first test under 60 s to avoid confounding.
+
+### Gaps
+- No official statement on reach by length, including for 3-minute Shorts.
+- No large dataset on first-two-seconds hook structures found; Nate Black's analysis methodology not located.
+
+## 6. Reading YouTube Studio: Shorts feed vs "Shown in feed" and "Viewed vs swiped away"
+
+### Takeaway
+Official Help pages I could fetch define "Shorts feed" as a traffic source, "Stayed to watch", "Engaged views" and "Average percentage viewed", but none of them define "Shown in feed" or "Viewed vs swiped away"; the definitions below come from a 2023 expert article describing Studio and from YouTube's own Studio labels as reported there, so treat them as probable, not authoritative.
+
+### Cited Findings
+- "Shorts feed" in the traffic-source report = traffic from the Shorts vertical viewing experience (distinct from Sound pages, YouTube search, channel pages, browse features, external); this is where almost all Shorts views come from. — [YouTube Help: content performance](https://support.google.com/youtube/answer/12220281?hl=en); [YouTube Help: reach](https://support.google.com/youtube/answer/9314355?hl=en)
+- Official: the Shorts report includes a key metrics card, how viewers find your Shorts, "how viewers engaged" (stayed to watch past the initial seconds) and Top Shorts. — [YouTube Help](https://support.google.com/youtube/answer/12220281?hl=en)
+- Social Media Examiner (Anna Sonnenberg, 25 Apr 2023; analytics introduced Mar 2023) [PRE-2025]: "Shown in feed" = the number of times your Shorts were shown in the Shorts feed (feed impressions, not other surfaces); "Viewed vs swiped away" appears in a "How many chose to view" panel; the article says "YouTube hasn't clarified what counts as a view versus a swipe", and its guess is a view likely reflects a short watch time such as 3 seconds (author's inference). Reading advice: set your own benchmark; the example channel had 26.6% viewed and 73.4% swiped away over 90 days and called it stable; compare view rate with total feed impressions; shorts with very high view rate but few views can mislead; retention metrics validate. — [Social Media Examiner](https://www.socialmediaexaminer.com/how-to-analyze-your-youtube-shorts/)
+- vidIQ (Jul 2026): viewed vs swiped away measures how well the hook holds viewers; average percentage viewed shows whether the body holds attention (check after 48 hours); track engaged views weekly in Advanced Mode. Third-party interpretation. — [vidIQ](https://vidiq.com/blog/post/10-million-youtube-shorts-views-90-day-plan/)
+- Since 31 Mar 2025, "Views" count any start or replay; the older "views that stayed past initial seconds" metric is "Engaged views". — [YouTube Help](https://support.google.com/youtube/answer/10059070?hl=en)
+- Shortimize suggests benchmarking APV against your last 10 similar-length Shorts and like-to-view against the median of your last 20; a Short above your own median is a good one. Vendor advice. — [Shortimize](https://www.shortimize.com/blog/how-to-analyze-youtube-shorts-performance)
+
+### Inferences
+- Reading order for the 30-day test: (1) Shown in feed tells you if distribution happened at all; (2) Viewed vs swiped away tells you whether the first seconds convert feed impressions into starts or stayed views; (3) stayed-to-watch, engaged views and APV tell you whether the body keeps people; (4) likes per view and shares-from-Studio are secondary. A video with low Shown in feed AND a high viewed rate means the seed audience liked it but the system did not expand it (rare and worth noting); high Shown in feed with a low viewed rate means packaging/hook failure (note the benchmark confusion below).
+- The 26.6% viewed example (SME 2023) and Galloway's 70-90% "stayed to watch" are NOT the same metric (and both predate the Mar 2025 change). Do not compare them; use your own first 10 videos as the baseline.
+
+### Gaps
+- I could not confirm that Studio today still labels the panels "Shown in feed" and "Viewed vs swiped away", nor current definitions after the Mar 2025 view-counting change; the Help pages fetched explicitly lack both phrases (they mention "Stayed to watch" instead).
+- The Aug 2026 official blog explaining engaged views and the Creator Insider Shorts videos were not readable.
