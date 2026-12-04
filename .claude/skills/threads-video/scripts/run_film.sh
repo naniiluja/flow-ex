@@ -3,7 +3,8 @@
 # Needs <film>/story.txt, cards.json, music.txt, bg/ (film_template.py writes them). Prints FILM-DONE <time> or VOICE-FAIL / BUILD-FAIL.
 S=${0:A:h}; B=${THREADS_BATCH:-$HOME/Developer/lemo-films/threads-batch}; d=$1; PY=~/Developer/tools/higgs3/.venv-mlx/bin/python
 [[ -n $d && -d $B/$d ]] || { echo "usage: run_film.sh <film-folder-name> (inside $B)"; exit 2; }
-$PY $S/tag.py $B/$d || exit 1                                   # prints sentences under 4 words: fix them in story.txt first
+$PY $S/meme_slots.py check $B/$d || exit 3                      # meme gate: exit 3 (MEME-WAIT) until every slot has its image or the owner skips
+$PY $S/tag.py $B/$d || exit 1                                  # prints sentences under 4 words: fix them in story.txt first
 node $S/cards.mjs $B/$d || exit 1
 mkdir -p $B/$d/voice
 HIGGS_MODEL=base HIGGS_REF=$B/ref/jian_ref.wav HIGGS_REF_TEXT=$B/ref/jian_ref.txt \

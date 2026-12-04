@@ -36,6 +36,29 @@ Chép template thành `threads-batch/tools/filmsN.py`, sửa tên phim, nguồn,
   danh sách câu ngắn, gộp vào câu kế rồi chạy lại. Chữ tục ("vl") đổi thành từ nhẹ ("kinh khủng", "vãi").
 - Bài về người thật chỉ kể điều bài và bình luận đã nói, không thêm lời đánh giá của mình.
 
+## 2b. Cổng meme (chủ kênh 1/12/2026: "flow phân tích, báo cần 3 meme, người dùng up hình, rồi mới gen")
+
+Sau khi `film_template.py` ghi `cards.json` và TRƯỚC khi gọi `run_film.sh`, Rem đọc các thẻ và chọn 0-3 chỗ hợp để chèn meme: ngay sau
+một bình luận có cú đấm, cảnh bi hài hoặc phản ứng cảm xúc (không chèn sau thẻ cuối, không hai slot liền nhau, tối đa 1 slot mỗi
+~15 giây phim). Ghi `<phim>/memes/slots.json`:
+`{"skip": false, "slots": [{"id": 1, "after_card": 2, "dur": 1.3, "sfx": "record-scratch", "why": "...", "hint": "meme nên là gì"}]}`
+(`sfx` là tên file trong `lemo-films/style-refs/sfx/` không kèm `.wav`; `dur` 1-1,5 s theo `feedback_meme_inserts_short`); SFX hài thêm 1/12: `sad-trombone`, `ba-dum-tss-crickets`, `awkward-cricket`, `cartoon-wink`, `funny-retro-lose`, `wrong-answer`, `drum-roll-rimshot`, `sitcom-laugh-applause`, `quick-record-scratch`, độ dài và cách dùng ở `SOURCES.txt` cùng thư mục; file dài hơn `dur` bị cắt đuôi).
+Rồi chạy `python3 scripts/meme_slots.py show <phim>` và dán kết quả cho chủ kênh: cần mấy meme, đặt sau thẻ nào, SFX gì, hình kiểu gì.
+Chủ kênh gửi ảnh (lưu thành `<phim>/memes/<id>.jpg|png|webp`) hoặc nói "bỏ meme" (`meme_slots.py skip <phim>`). Ảnh là ảnh tĩnh,
+meme 2026 có nguồn, ghi nguồn vào `<phim>/memes/SOURCES.md`. `run_film.sh` tự dừng với `MEME-WAIT` (exit 3) khi còn slot thiếu ảnh,
+nên chỉ gen giọng sau khi đủ ảnh hoặc đã bỏ. `build3.py` chèn ảnh (khung 960x1300 giữa màn, nền tối 60%) và SFX vào giữa khoảng nghỉ
+trước thẻ kế, giọng dừng rồi tiếp, mọi mốc phía sau dời đúng `dur`. Không có `slots.json` thì phim dựng như cũ.
+
+### 2c. Ảnh phóng to (chủ kênh 3/12/2026)
+
+Thẻ nào có ảnh trong bài thì sau khi đọc xong thẻ, ảnh phóng dần lên giữa màn hình (55% → 100% trong 0,4 s, nền tối 60%) kèm tiếng `fast-whoosh`.
+Khai trong `cards.json`, ở thẻ đó: `"zoom": {"img": "img/1.webp", "kind": "text"|"photo"}`.
+- `photo` (meme, ảnh người, đồ vật): giữ 2,2 s cho người xem nhìn, không đọc gì.
+- `text` (ảnh chụp tin nhắn, bài báo, biển hiệu): chờ 1 s rồi giọng đọc luôn chữ trong ảnh. Chữ đó là MỘT đoạn `story.txt` đặt cuối thẻ
+  (nhớ tính vào `paras` của thẻ); ảnh ở lại tới hết lúc đọc cộng 0,4 s. Ảnh dài hơn ~45 từ chữ thì dùng `photo`.
+`build3.py` gộp zoom và meme chung một cơ chế "gap" (`gaps`, sắp theo mốc cắt); zoom và meme sau cùng một thẻ thì zoom trước. Web laptop tự làm việc này:
+Claude gắn `img_kind` (+ `img_voice` cho ảnh chữ) vào bài có ảnh, `pipeline.py` ghi `zoom` và đoạn đọc vào film. Phim làm tay trên Mac phải tự ghi `zoom` và đoạn đọc.
+
 ## 3. Dựng (`scripts/run_film.sh <thư-mục-phim> [chữ/giây]`)
 
 Chạy nền bằng `run_in_background`, MỘT phim một lúc (Higgs chiếm khoảng 10 GB RAM, ba render song song từng làm sập máy). Chuỗi:
