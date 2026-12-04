@@ -25,6 +25,7 @@ và `.claude/skills/write-video-script/references/schema.md`. Cách chấm bản
 - Người nghe không có trang giấy để đọc lại: nêu tên nhân vật chính ngay lần đầu và giữ MỘT cách gọi; lặp tên hoặc chức danh thay vì "ông", "bà", "người ấy" khi có hai người cùng giới. Tên riêng, địa danh, mốc thời gian chưa giới thiệu thì không dùng như đã biết. Một cảnh không quá một dữ kiện mới.
 - Một phản diện nam duy nhất trong đoạn: sau lần giới thiệu gọi "hắn", chỉ giữ tên ở câu móc, câu lộ và câu hỏi
   nhắc lại trước payoff (người dùng chê "lặp DIO nhiều quá", Short quan tài Erina 2026-10-30).
+- Video dịch lại, tóm lại hay dựng lại từ nguồn khác vẫn là video của chủ kênh: lời đọc không nhắc "video gốc", "chủ video gốc", "người làm video gốc", "video nguồn" (chủ kênh, 4/12/2026: "video này mình làm mà"). Ý của nguồn được kể thành nhận xét của chính người kể ("mình so hắn với...", "đầu tiên mình tính..."). "Truyện gốc", "bản gốc" nói về manga canon thì được dùng. Ghi nguồn chỉ nằm ở mô tả video (`description.txt`).
 - Số và năm viết thành chữ theo cách nói ("tám trăm năm trước"); giọng đọc có thể đọc "1224" thành "hai mươi tư".
 - Viết cho tai, không cho mắt: tránh cụm nghe trùng tên riêng trong cùng video. Video lịch sử nói "nhà Trần, nhà
   Nguyên" thì "nhà mình" bị nghe thành "nhà Minh"; dùng "nước mình", "các cụ ta".

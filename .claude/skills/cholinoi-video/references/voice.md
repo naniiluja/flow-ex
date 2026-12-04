@@ -90,3 +90,22 @@ Chủ kênh nghe trên điện thoại: gửi file nhỏ (720p < 30 MB) thay vì
 - Dấu chấm của chữ viết tắt ("Dr. Ferdinand") làm Higgs tách câu và chèn khe 0,43-0,5 s: chủ kênh nghe "Dr... khựng Ferdinand". Viết "Dr" không chấm trong `story-vy.txt` khi gen, hoặc cắt khe bằng `trimgaps.py`; sau `holes.py` chạy `assets/template-long/tools/abbrev.py` để `words.json` mang token "Dr" (nếu không `check_pauses` cờ giả 0,00-0,06 s), chữ trên màn hình vẫn in "Dr.".
 - Chỗ khựng chủ kênh nêu bằng chữ ("số... hưởng") có thể không nằm ở mốc whisper: tìm bằng đường độ to (đáy năng lượng 556,98-557,13 s), rồi `trimgaps.py a:b` từ bản `voice` trước khi cắt. Mọi mốc cắt tính trên bản giọng CHƯA mở lỗ clip, rồi mới chạy `holes.py`.
 - Sửa lời một câu cuối (được phong lại thành được phong ấn): `vy_higgs.sh story-vy.txt voice/voice.wav <chỉ số câu>` chỉ gen lại take đó; chờ tiến trình xong hẳn (thông báo nền của lệnh bọc có thể tới sớm), rồi `rebuild_voice.sh` và chuỗi sửa như trên.
+
+## Bài học video "Nếu Jotaro gia nhập Passione" (1/12/2026, giọng Jolie ghép từng câu)
+
+- Lời "giọng jian" trong yêu cầu không có nghĩa dùng file giọng Jian: kịch bản tự xưng Chô li thì đọc bằng Vy v1 (Higgs, `<|prosody:speed_fast|>` mỗi câu). Bộ máy mẫu: `lemo-films/jotaro-passione-long/tools/` (`make_vy.py` tạo `story-vy.txt`, `join_vy.py` ghép từng câu, `wtimes.py` mốc chữ, `words_check.py` ghi `build/voice.wav` và `build/words.json`); chạy bằng `uv run -q --with numpy --with pillow --with soundfile --with scipy python`.
+- `join_vy.py <chữ/giây>` tăng tempo từng đoạn (không bao giờ chậm đi, tối đa 1,35) cho tới khi tốc độ ĐO CẢ khoảng nghỉ đạt khoảng 4,2 chữ/giây, rồi mới đặt khe 0,5 s sau "." và 0,7 s sau "?". Mức 3,6 chữ/giây bị chê "hơi chậm" ở cả Short lẫn video dài.
+- Câu cửa miệng nhân vật bị Higgs kéo dài: tăng tốc riêng từ chữ "Yare" tới hết câu (atempo 1,4, giữ cao độ) trong `quick_yare`. Chữ lúc đọc "ma" lúc "mát" (MAD): viết "mát" trong `story-vy.txt`, phụ đề trên hình vẫn ghi "MAD". Cả hai cần chủ kênh nghe lại, whisper không phân xử được.
+- Higgs chạy thẳng qua dấu phẩy nên `check_pauses.py` cờ hàng loạt: nới khe dấu phẩy tới 0,18 s tại 20 ms im nhất quanh mốc whisper, chạy whisper từng CÂU (không cả file), rồi kéo mốc chữ vào khoảng lặng thật (`snap_commas`): từ 25 cờ xuống 0. Đây là sửa phép đo, chủ kênh vẫn cần nghe thử chỗ nghỉ.
+- Chữ trên hình lấy từ `build/timeline.json`: đổi mốc chữ trong `plan.py` thì chạy `build.py --timeline` trước `--frames` hay `--video`, nếu không khung xem trước còn mốc cũ.
+
+## Bài học Short what-if "Notorious B.I.G vs Made in Heaven" (1/12/2026)
+
+- Take Higgs gốc ra khoảng 3,6 chữ/giây tính cả khoảng nghỉ (76 s cho 270 chữ), chủ kênh chê "tốc độ chậm quá". `tools/speedup.py 1.33` (mẫu ở `assets/template-short/tools/`) tăng tempo TỪNG take `voice.takes/sNNN.wav` (atempo, giữ cao độ), nối lại bằng khe gốc 0,45/0,65/0,8 s và dời mốc `voice.words.orig.json` theo `say.wav.map.json`: 4,63 chữ/giây, 58,4 s, FLAGS 0. Chạy `atempo` thẳng trên cả `voice.wav` thì khe còn 0,35-0,5 s và `check_pauses.py` cờ 7 chỗ.
+- Chủ kênh chọn đọc "bi ai gi" (B.I.G) và "pu chi" (Pucci) ngay cả trên Higgs; chỉ gen lại các câu có tên (`vy_higgs.sh story-vy.txt voice/voice.wav 0,4,6,7,9,10,11,12`), giữ take khác. Phụ đề vẫn viết "B.I.G", "Pucci" (lấy từ `story.md`); mọi mốc `AT("...")` trong `render.py` và `audio.py` phải đổi sang chữ đã phiên âm.
+- Lời Gemini dài 266 chữ cho kịch bản Short: sau tăng tốc vẫn vừa 59 s, nên không cắt chữ; nếu giọng chậm hơn thì mới gửi Gemini rút gọn.
+
+## Bài học video review "JoJo Go Legend" (2/12/2026)
+
+- "Giật giật như băng bị rè" (chủ kênh, nói về "thành lập", "ngôi trường", sau "Stand") KHÔNG phải khoảng lặng: `silencedetect` không thấy gì ở các chỗ đó. Thủ phạm là `atempo` của ffmpeg khi kéo tempo mỗi đoạn lên 4,2 chữ/giây. Cách đã duyệt: đổi tốc độ bằng Praat PSOLA (`parselmouth` Manipulation + DurationTier) thay `atempo`, giữ nhịp 4,2 chữ/giây; mẫu A/B 3 file, chủ kênh chọn "3". Cũng đo: take Higgs gốc có khe 40-110 ms giữa các âm tiết trong cụm; bản "legato" (rút khe 45-160 ms về 25 ms) làm thêm bị chủ kênh bỏ, chốt bản PSOLA không legato (v5). Mặc định cho video dài: PSOLA, không legato.
+- Mọi bản đã đưa chủ kênh nghe thì giữ nguyên tên riêng (mp4, `voice.wav`, `words.json`) trước khi dựng bản kế: `mux.sh` ghi đè `jojo-go-legend-review.mp4`, và bản v5 phải dựng lại 30 phút từ `voice-v5.wav` khi chủ kênh quay lại chọn nó.
