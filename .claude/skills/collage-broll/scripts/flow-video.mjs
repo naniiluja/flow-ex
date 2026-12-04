@@ -28,9 +28,7 @@ const { typeIntoPromptBox } = await import(
   pathToFileURL(join(REPO, "be/src/providers/flow/flow-automation.ts")).href
 );
 
-const CREDITS_BY_SECONDS = { 4: 7, 6: 10, 8: 12, 10: 15 };
 const DEFAULT_DURATION_SECONDS = 6;
-const MODEL_NAME = "Omni 1.1 Flash";
 const BATCH_SIZE = 3; // clips submitted before waiting on them, like the image phase's concurrency
 const CLIP_TIMEOUT_MS = 8 * 60_000;
 const POLL_INTERVAL_MS = 4_000;
@@ -54,6 +52,9 @@ const args = parseArgs(process.argv.slice(2));
 if (!args.jobs || !args["out-dir"] || !args["max-credits"]) {
   fail("usage: --jobs <jobs.json> --out-dir <dir> --max-credits <n> [--aspect 9:16|16:9] [--dry-run]");
 }
+const MODEL_NAME = args.model ?? "Omni 1.1 Flash"; // Omni 1.1 Flash retires on 2026-12-05; Omni 1.2 Flash is the current model
+// Credits per clip (x1, 720p), read from Flow's own price line. 1.2: 3 s = 9, 4 s = 12 (duration is a slider, min 3 s).
+const CREDITS_BY_SECONDS = MODEL_NAME.includes("1.2") ? { 3: 9, 4: 12 } : { 4: 7, 6: 10, 8: 12, 10: 15 };
 const aspect = args.aspect ?? "9:16";
 const outDir = resolve(args["out-dir"]);
 const maxCredits = Number(args["max-credits"]);
@@ -64,7 +65,7 @@ const jobs = JSON.parse(await readFile(resolve(args.jobs), "utf8")).map((job) =>
 }));
 
 for (const job of jobs) {
-  if (!(job.duration in CREDITS_BY_SECONDS)) fail(`scene ${job.scene}: duration must be 4, 6, 8 or 10`);
+  if (!(job.duration in CREDITS_BY_SECONDS)) fail(`scene ${job.scene}: duration is not priced for this model`);
   for (const file of [job.start, job.end]) {
     if (!existsSync(file)) fail(`scene ${job.scene}: missing frame file ${file}`);
   }
@@ -95,6 +96,20 @@ async function closeOverlays() {
   }
 }
 
+/** Sets the clip length: toggle buttons on the old UI, a slider (arrow keys) since 2026-11. */
+async function setDuration(seconds) {
+  const button = toggle(durationLabel(seconds));
+  if ((await button.count()) > 0) return button.click();
+  const input = page.locator(".cdk-overlay-container input.mdc-slider__input").first();
+  const value = () => page.locator(".cdk-overlay-container .duration-slider-value").first().innerText();
+  await input.focus();
+  for (let press = 0; press < 14 && !durationLabel(seconds).test(await value()); press += 1) {
+    await page.keyboard.press(press === 0 ? "Home" : "ArrowRight");
+    await page.waitForTimeout(200);
+  }
+  if (!durationLabel(seconds).test(await value())) throw new Error(`could not set the duration slider to ${String(seconds)} s`);
+}
+
 /** Puts the prompt bar into Video > Frames with this job's settings and returns the credit cost
  * Flow itself announces for them. */
 async function applySettings(duration) {
@@ -108,16 +123,17 @@ async function applySettings(duration) {
   }
   await toggle("Video").click();
   await toggle(FRAMES_LABEL).click();
-  await toggle(aspect).click();
-  await toggle("720p").click();
-  await toggle(durationLabel(duration)).click();
-  await toggle("x1").click();
+  // Model first: a stored Veo model has no 720p / x1 toggles at all.
   const modelTrigger = page.locator(".cdk-overlay-container button.mat-mdc-menu-trigger").first();
   if (!(await modelTrigger.innerText()).includes(MODEL_NAME)) {
     await modelTrigger.click();
     await page.locator(".mat-mdc-menu-panel [role=menuitem]", { hasText: MODEL_NAME }).first().click();
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(700);
   }
+  await toggle(aspect).click();
+  await toggle("720p").click();
+  await setDuration(duration);
+  await toggle("x1").click();
   await page.waitForTimeout(400);
   const overlayText = await page.locator(".cdk-overlay-container").innerText();
   const credits = Number(overlayText.match(/(?:will use|sẽ tốn)\s+(\d+)\s+(?:credits|tín dụng)/)?.[1]);

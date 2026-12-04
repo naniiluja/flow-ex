@@ -15,7 +15,8 @@ import { AppError } from "../../domain/app-error.ts";
 // was confirmed unique on the page in both states, so it is the only stable anchor.
 // `agent-mode-chip`/`settings-trigger-button` are unchanged from the 2026-09-16 survey.
 const PROMPT_EDITOR_SELECTOR = ".ProseMirror";
-const AGENT_MODE_CHIP_SELECTOR = "button.agent-mode-chip";
+// Flow replaced the chip with a labelled switch (verified live 2026-11-27); keep both so the saved fixture still matches.
+const AGENT_MODE_CHIP_SELECTOR = "button.agent-mode-chip, button.switch[aria-label='Tác nhân Flow']";
 const SETTINGS_TRIGGER_SELECTOR = "button.settings-trigger-button";
 const GENERATE_BUTTON_SELECTOR = "button.generate-icon-button";
 
