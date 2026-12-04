@@ -136,7 +136,7 @@ Hook `qc_gate_hook.py` chặn upload khi không có `QC.pass` khớp đúng mp4 
 ## Short trả lời bình luận: chuỗi đã chạy (Love Train vs Wonder of U, 4/12/2026)
 
 - Thẻ bình luận: Chrome mở `youtube.com/watch?v=<video>&lc=<commentId>` (bình luận lên đầu, giao diện tối), cuộn 8 nấc, `zoom` đúng vùng bình luận với `save_to_disk`, cắt bỏ dòng "Bình luận nổi bật" và hàng "phản hồi". Ảnh 1568 px quá nhỏ cho khung dọc: `render.py` trượt cửa sổ 800 px từ trái sang phải trong lúc đọc câu mở đầu.
-- `timing_vbee.py` lấy chữ hiển thị từ `story.md` bỏ dòng đầu: mọi ghi chú (ai viết, ai dặn) để ở `FACTCHECK.md`, không để trong `story.md`, nếu không `words.json` mang chữ ghi chú và `check_pauses` cờ giả.
+- `timing_vbee.py` lấy chữ hiển thị từ `story.md` bỏ dòng đầu: mọi ghi chú (ai viết, ai dặn) để ngoài `story.md` (ví dụ `NOTES.md`), nếu không `words.json` mang chữ ghi chú và `check_pauses` cờ giả.
 - Studio của Short sau khi xử lý xong: "Video có liên quan" nằm cột phải (`find` rồi `scroll_to`, bấm (1010,446), thẻ đầu (432,290) là video dài mới nhất, Lưu (1036,80)). Bìa: `find` "file input", `file_upload` ref đó với `thumbnail-9x16.jpg`, rồi Lưu. Thẻ sản phẩm Short không có bước mốc thời gian: hai nút "Gắn thẻ" đầu (Lenovo, Vention), Xong (1072,733), `ytcp-button#save`.
 - Chủ kênh có thể đã trả lời bình luận từ trước: đọc `comments.list` với `parentId` trước khi nháp phản hồi kèm link, và đưa nháp duyệt, không tự đăng.
 

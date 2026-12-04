@@ -15,11 +15,8 @@ read = lambda f: open(P(f), encoding="utf-8", errors="ignore").read() if ex(f) e
 meme = ex("tools/build.py") and not ex("story.md")       # meme Shorts: clip + caption, no narration
 mp4 = P(name + ".mp4")
 mp4f = name + ".mp4"
-story_deps = ("story.md", "story-voice.md")
 voice = next((f for f in ("story-vy.txt", "story-voice.md") if ex(f)), None)
 
-def factcheck_ok():
-    return newer("FACTCHECK.md", *story_deps) and re.search(r"^SAI 0\s*$", read("FACTCHECK.md"), re.M) is not None
 def qc_ok():
     if not (ex("QC.pass") and os.path.exists(mp4)): return False
     q = json.load(open(P("QC.pass"))); st = os.stat(mp4)
@@ -28,9 +25,7 @@ def qc_ok():
 G = []
 def g(label, ok, todo): G.append((label, ok, todo))
 if not meme:
-    g("FACTS.md (nguồn cho mọi khẳng định)", ex("FACTS.md"), "nghiên cứu, ghi FACTS.md")
-    g("story.md (kịch bản do Gemini viết)", ex("story.md"), "Gemini viết theo references/gemini-writing.md")
-    g("FACTCHECK.md SAI 0 mới hơn kịch bản", factcheck_ok(), "Claude kiểm dữ kiện, ghi FACTCHECK.md; câu sai thì Gemini viết lại")
+    g("story.md (kịch bản do chủ kênh đưa, giữ nguyên văn)", ex("story.md"), "chờ chủ kênh đưa kịch bản")
     g("bản cho giọng (story-voice.md / story-vy.txt)", voice is not None, "viết bản phiên âm cho giọng")
     g("giọng voice/*.wav", any(f.endswith(".wav") for f in os.listdir(P("voice"))) if ex("voice") else False,
       "gen Vy v1: zsh ~/Developer/voices/tools/vy_higgs.sh story-vy.txt voice/voice.wav (references/voice.md)")

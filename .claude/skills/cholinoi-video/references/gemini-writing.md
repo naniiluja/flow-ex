@@ -1,5 +1,7 @@
 # Gemini viết lời đọc, Claude kiểm dữ kiện (quy trình từ 28/11/2026)
 
+> **Cập nhật 4/12/2026:** chủ kênh tự đưa kịch bản; Rem không viết, không sửa, không fact check, không có cổng `FACTCHECK.md` hay cổng giọng (chủ kênh: "bạn chỉ kiểm soát chất lượng video thôi"). Tài liệu này chỉ còn dùng khi chủ kênh nhờ Gemini viết giúp; mọi câu nói về fact check, `SAI 0`, hook chặn giọng bên dưới là quy trình cũ.
+
 Chủ kênh chốt sau khi so ba bản của bài "20 Stand ngố": "kệ cha phần máy soát đi... giờ để gemini viết hay hơn. claude giờ chỉ có là fact check. xong nếu sai fact thì đưa gemini viết lại". Bản Gemini cách 1 (chỉ đưa nguồn Nhật, Gemini tự dịch và viết) được chọn hơn bản Rem và bản Gemini viết lại từ bản Rem. Quy trình này THAY cho "Rem tự viết" và cổng soát 13 mục trong các tài liệu cũ.
 
 ## Việc của từng bên

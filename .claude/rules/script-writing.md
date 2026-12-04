@@ -1,6 +1,6 @@
 # Viết kịch bản video (lời đọc tiếng Việt)
 
-> **Cập nhật 28/11/2026:** với video dài của kênh Chô li, Gemini viết lời đọc và Claude chỉ kiểm dữ kiện (chủ kênh: "kệ cha phần máy soát đi... claude check fact rồi sửa đúng câu sai fact, không sửa toàn văn"). Các mục dưới đây là bộ quy tắc giọng đưa cho Gemini; câu nào nói Rem tự viết, tự soát bằng máy hoặc không dùng agent là quy trình cũ. Quy trình mới: `skills/cholinoi-video/references/gemini-writing.md`.
+> **Cập nhật 4/12/2026:** chủ kênh tự đưa kịch bản, Rem không viết và không sửa lời đọc (giữ nguyên văn, chỉ thêm câu chào khi được dặn). Các mục dưới đây là bộ quy tắc giọng đưa cho người viết (Gemini hoặc chủ kênh) khi họ nhờ; Rem không tự áp lên kịch bản đã đưa.
 
 Áp cho mọi lời đọc của video (skill `write-video-script`, `collage-broll`). Schema nằm ở `packages/shared-schemas`
 và `.claude/skills/write-video-script/references/schema.md`. Cách chấm bản viết: `script-review.md`.

@@ -54,26 +54,11 @@ câu sai sau khi gen giọng là đọc lại, căn lại, dựng lại; một v
 - Gọi câu mở là "hook". Liệt kê lựa chọn bằng văn xuôi trong chat, không dùng công cụ hỏi.
 - Dừng, chờ chủ kênh chọn. Chỉ làm tiếp sau khi họ chọn.
 
-### 2. Nghiên cứu và FACTS.md
+### 2. Kịch bản do chủ kênh đưa (từ 4/12/2026, không soát, không fact check)
 
-Mọi khẳng định trong lời đọc (kể cả chi tiết trong câu đùa) có một dòng trong `FACTS.md`: khẳng định, nguồn (JoJo Wiki
-chương/tập, nguồn Nhật, khung anime), trạng thái. Câu hỏi sâu thì dùng skill `deep-research`, báo cáo vào
-`flow-ex/reports/`. Chi tiết wiki không dẫn khung thì phải tự xem khung trước khi làm payoff, phần còn lại nói là "fan
-đoán". Không Flow-gen nhân vật canon chưa có thiết kế chính thức.
+Chủ kênh, 4/12/2026: "từ nay bỏ cổng soát lại kịch bản và viết kịch bản, fact check đi. tôi sẽ đưa kịch bản và bạn sẽ làm. bạn chỉ kiểm soát chất lượng video thôi". Rem KHÔNG viết, KHÔNG sửa, KHÔNG soát, KHÔNG fact check kịch bản: chủ kênh dán (hoặc đưa file) thì chép nguyên văn vào `story.md`, thêm câu chào cuối nếu chủ kênh dặn, rồi làm tiếp. Không lập `FACTS.md`, `FACTCHECK.md`, `GRAMMAR.md`, `LISTEN.md`; hook giọng không còn chặn gì. Nhãn thời gian hay ghi chú của người viết (vd `[0:00 hook]`) bỏ khỏi `story.md` vì `timing_vbee.py` lấy chữ hiển thị từ đó. Câu nào Rem nghi sai thì KHÔNG tự sửa: chỉ ghi một dòng trong báo cáo cuối cho chủ kênh quyết (không dừng việc). Việc tra cứu vẫn cần cho phần HÌNH: tìm khung anime/trang manga ăn khớp từng câu (ưu tiên khung anime khi lời đọc nhắc cảnh anime vẽ), ghi nguồn ảnh vào `img/web/SOURCES.txt`. Gemini và `references/gemini-writing.md` chỉ còn dùng khi chủ kênh nhờ viết.
 
-### 3. Kịch bản `story.md` (Gemini viết, từ 28/11/2026)
-
-**Gemini viết, Claude kiểm dữ kiện và chỉ sửa câu sai dữ kiện** (chủ kênh, 28/11/2026: "kệ cha phần máy soát đi... gemini viết hay hơn, claude check fact rồi sửa mấy câu sai fact thôi"). Rem không tự viết lời đọc, không sửa văn Gemini ngoài các câu sai dữ kiện. Quy trình đầy đủ (gom tệp, điều khiển Gemini qua Chrome, ghép phần, bẫy) ở `references/gemini-writing.md`; tệp tải lên gom bằng `scripts/gemini_bundle.sh`. Bộ quy tắc giọng (lối Jian, phương ngữ Nam, không "khứa", câu đùa thay vào câu đang kể, tên Stand giữ gốc, hỏi lại hook trước payoff, ...) vẫn nằm trong `references/script.md` và các rules, nhưng giờ là TÀI LIỆU ĐƯA CHO GEMINI, không phải bảng Rem chấm.
-
-### 4. Kiểm dữ kiện (Claude) và viết lại (Gemini)
-
-Claude đối chiếu từng khẳng định với `FACTS.md`, JoJo Wiki (WebFetch) và bản chép video nguồn, ghi `FACTCHECK.md`: bảng câu sai | nguồn đúng, mục LỆCH (wiki và video cãi nhau) hỏi chủ kênh, kết bằng dòng riêng `SAI 0` khi hết lỗi. Có câu sai thì Claude tự sửa đúng những câu đó, tối thiểu, không viết lại cả đoạn và không hỏi chủ kênh (chủ kênh 28/11: "chỉ sửa những chỗ sai fact chứ không được sửa toàn văn"); wiki và video nguồn cãi nhau thì theo wiki. Rồi kiểm lại câu vừa sửa. Hook giọng chặn gen cho tới khi `FACTCHECK.md` có `SAI 0` và mới hơn `story.md`. Đã BỎ: cổng 13 mục, `check_script.py`, `check_clauses.py`, `listen_check.py`, `GRAMMAR.md`, 34 đầu việc G/R/F/S, agent Opus review (các tài liệu cũ nhắc tới chúng là tồn dư).
-
-### 5. Chủ kênh duyệt kịch bản
-
-Đưa toàn văn bản Gemini kèm danh sách mục LỆCH. Bản đã duyệt thì giữ nguyên văn; chủ kênh tự sửa chữ ("Chô li nói" thành "Chô li", 28/11) thì áp đúng chỗ đó. Chủ kênh chê thì đưa lời chê cho Gemini viết lại, rồi kiểm dữ kiện lại.
-
-### 6. Bản cho giọng và giọng đọc
+### 3. Bản cho giọng và giọng đọc
 
 `story-vy.txt` (Higgs): cùng lời, tên tiếng Anh viết NGUYÊN GỐC (Gyro, Diego, Steel Ball Run), KHÔNG phiên âm: Higgs tự
 đọc được, còn bản phiên âm "sờ tiu bo răn" làm nó ngắt giữa "bo" và "răn" (chủ kênh, 2026-11-15). Câu hỏi payoff đứng
@@ -81,7 +66,7 @@ riêng một đoạn. Phiên âm theo `style-refs/phien-am.md` chỉ còn cho `s
 chữ, sửa khoảng nghỉ tới FLAGS 0. Lệnh và bẫy ở `references/voice.md`. Hook giọng chặn mọi lần gen (Vbee và `vy_higgs.sh … voice/`) khi `LISTEN.md`/`GATE.md` cũ
 hơn kịch bản: đó là thiết kế, đừng tìm cách lách.
 
-### 7. Hình, storyboard, bìa (chủ kênh duyệt storyboard với phim mới kiểu)
+### 4. Hình, storyboard, bìa (chủ kênh duyệt storyboard với phim mới kiểu)
 
 Dựng theo `references/visual.md`: footage anime màu và trang manga, đổi hình mỗi 2-3 s, khung 0 có chủ thể và giống bìa,
 vòng khoanh tối đa một mỗi nhịp, chữ viền không hộp. Bìa `thumbnail-9x16.jpg` (video dài: `thumbnail.jpg` 16:9) làm CÙNG lúc với storyboard, từ chính khung 0. Ảnh Flow nào
@@ -89,7 +74,7 @@ cũng phải gỡ ngôi sao Gemini trước khi dựng (`references/visual.md`);
 tên gốc của anime và màn hình kết 15 s (`references/formats.md`), soát bằng `render.py --tail` trước khi render cả phim.
 Xuất `render.py --board` và tự soát từng khung trước khi đưa.
 
-### 8. Tiếng, ghép, QC
+### 5. Tiếng, ghép, QC
 
 `audio.py` (nhạc CC BY chưa dùng, hạ dưới giọng, không cắt cứng) → `mux.sh` (-14 LUFS, TP -1,2) → tờ khung
 `final-contact-sheet.jpg` cắt từ mp4 cuối → mở xem từng khung → QC:
@@ -101,19 +86,19 @@ python3 ~/Developer/lemo-films/style-refs/qc_video.py <film>.mp4 --short [--cont
 QC không chỉ là cờ: nó so khung 0 với bìa nhưng không biết khung 0 có ĐÚNG hình không (Short Johnny qua QC với khung 0 là
 cảnh nắm cổ tay). Tự nhìn khung 0 và nửa giây đầu.
 
-### 9. Chủ kênh xem bản cuối
+### 6. Chủ kênh xem bản cuối
 
 Gửi bản xem trước 720p (`build/preview-720p.mp4`) và tờ khung. Chỉ khi chủ kênh nói rõ đồng ý trong chat mới ghi
 `USER_APPROVED` (lời của họ + ngày). Không bao giờ tự ghi file này.
 
-### 10. Đăng (một lần duy nhất)
+### 7. Đăng (một lần duy nhất)
 
 Theo đúng chuỗi ở `references/publish.md`: upload API (`containsSyntheticMedia: false`), `list_videos` xác nhận đúng một
 bản, playlist đúng chủ đề, Studio qua Chrome (đổi đúng kênh Chô li nói, bìa Short bằng file input ẩn, video liên quan,
 bỏ tick địa điểm/khái niệm, Lưu, tải lại kiểm), ghi `UPLOADED.txt`. Đăng lại làm mất lượt tiếp cận: chỉ đăng lại khi sai
 dữ kiện hoặc hỏng nặng, và hỏi chủ kênh trước.
 
-### 11. Sau khi đăng
+### 8. Sau khi đăng
 
 Báo link, ghi `UPLOADED.txt`, rồi TỰ chạy `/ccf:updatespec` không cần hỏi (chủ kênh dặn 2026-11-23; hook sau `upload_video` nhắc). Short có footage dài hơn 60 s thì vào Studio xem claim/chặn và báo. Bài học mới (một lời chê,
 một bẫy kỹ thuật) thì ghi vào ghi nhớ hoặc `.claude/rules/` để lần sau khỏi lặp.
